@@ -1,0 +1,3172 @@
+{
+  "dataset": "gsm",
+  "seeds": [
+    {
+      "uid": "train472",
+      "group": "quantity",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "11",
+      "score": 1,
+      "tokens": 106,
+      "retry": 0,
+      "reflection": "Reusable method: Calculate the age at which the tree will bear fruit by adding the tree's maturity age to the planting age. Pitfall: Forgetting to add the tree's maturity age to the planting age.",
+      "rule": "Add the tree's maturity age to the planting age.",
+      "write_tokens": 239,
+      "status": "accepted",
+      "active": [
+        "train472"
+      ],
+      "reflection_tokens": 145
+    },
+    {
+      "uid": "train436",
+      "group": "rate",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "-38",
+      "score": 0,
+      "tokens": 121,
+      "retry": 0,
+      "reflection": "Pitfall: Miscounting the total number of items given away.",
+      "rule": "Verify counts.",
+      "write_tokens": 167,
+      "status": "filtered",
+      "active": [
+        "train472"
+      ],
+      "reflection_tokens": 111
+    },
+    {
+      "uid": "train255",
+      "group": "quantity",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "25",
+      "score": 1,
+      "tokens": 102,
+      "retry": 0,
+      "reflection": "Method: Calculate the age difference and apply it to the future age. Pitfall: Misunderstanding the age difference or not properly adding the age difference to the future age.",
+      "rule": "Understand the age difference and correctly add it to the future age.",
+      "write_tokens": 212,
+      "status": "accepted",
+      "active": [
+        "train472",
+        "train255"
+      ],
+      "reflection_tokens": 123
+    },
+    {
+      "uid": "train222",
+      "group": "rate",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "194",
+      "score": 0,
+      "tokens": 130,
+      "retry": 0,
+      "reflection": "Pitfall: Misunderstanding the total number of pages left to read.",
+      "rule": "Verify remaining page count.",
+      "write_tokens": 176,
+      "status": "accepted",
+      "active": [
+        "train222",
+        "train472",
+        "train255"
+      ],
+      "reflection_tokens": 117
+    },
+    {
+      "uid": "train68",
+      "group": "quantity",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "45",
+      "score": 0,
+      "tokens": 519,
+      "retry": 1,
+      "reflection": "Pitfall: Not properly accounting for the total number of coins when calculating individual amounts.",
+      "rule": "Verify the total count of coins.",
+      "write_tokens": 184,
+      "status": "accepted",
+      "active": [
+        "train68",
+        "train222",
+        "train472",
+        "train255"
+      ],
+      "reflection_tokens": 121
+    },
+    {
+      "uid": "train72",
+      "group": "rate",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "54",
+      "score": 1,
+      "tokens": 400,
+      "retry": 0,
+      "reflection": "Pitfall: Forgetting to account for the water that was spilled before tripling the remaining amount.",
+      "rule": "Account for spilled water before tripling.",
+      "write_tokens": 221,
+      "status": "accepted",
+      "active": [
+        "train68",
+        "train222",
+        "train72",
+        "train472"
+      ],
+      "reflection_tokens": 154
+    }
+  ],
+  "book": [
+    {
+      "id": "train68",
+      "rule": "Verify the total count of coins.",
+      "group": "quantity",
+      "value": 0.5,
+      "seen": 1
+    },
+    {
+      "id": "train222",
+      "rule": "Verify remaining page count.",
+      "group": "rate",
+      "value": 0.0,
+      "seen": 2
+    },
+    {
+      "id": "train72",
+      "rule": "Account for spilled water before tripling.",
+      "group": "rate",
+      "value": 0,
+      "seen": 0
+    },
+    {
+      "id": "train472",
+      "rule": "Add the tree's maturity age to the planting age.",
+      "group": "quantity",
+      "value": -0.5,
+      "seen": 5
+    }
+  ],
+  "pair": [
+    {
+      "group": "quantity",
+      "origin": "train68",
+      "rule": "When determining a future age based on current ages or a quantity, ensure to correctly add the relevant age or quantity to the starting point, avoiding any omissions or misunderstandings.",
+      "synthesized": true,
+      "tokens": 183
+    },
+    {
+      "group": "rate",
+      "origin": "train222",
+      "rule": "When calculating rates, ensure accurate counts and adjustments for any changes or losses before applying the rate formula.",
+      "synthesized": true,
+      "tokens": 125
+    }
+  ],
+  "policy": {
+    "groups": {
+      "quantity": {
+        "n": 12,
+        "means": {
+          "none": 0.6666666666666666,
+          "A": 0.5833333333333334,
+          "B": 0.6666666666666666,
+          "AB": 0.5833333333333334
+        },
+        "effect": 0,
+        "ci": [
+          -0.25,
+          0.25
+        ],
+        "advantage": 0,
+        "margin_ci": [
+          0,
+          0
+        ]
+      },
+      "rate": {
+        "n": 12,
+        "means": {
+          "none": 0.4166666666666667,
+          "A": 0.3333333333333333,
+          "B": 0.4166666666666667,
+          "AB": 0.3333333333333333
+        },
+        "effect": 0,
+        "ci": [
+          0,
+          0
+        ],
+        "advantage": 0,
+        "margin_ci": [
+          0,
+          0
+        ]
+      }
+    },
+    "interaction": false,
+    "switch": false,
+    "policies": {
+      "context": {
+        "quantity": "none",
+        "rate": "none"
+      },
+      "global": {
+        "quantity": "none",
+        "rate": "none"
+      },
+      "interaction": {
+        "quantity": "none",
+        "rate": "none"
+      },
+      "switch": {
+        "quantity": "none",
+        "rate": "none"
+      },
+      "dual": {
+        "quantity": "none",
+        "rate": "none"
+      },
+      "V2": {
+        "quantity": "none",
+        "rate": "none"
+      }
+    }
+  },
+  "records": [
+    {
+      "uid": "train178",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "143/4",
+      "score": 0,
+      "tokens": 197,
+      "retry": 0
+    },
+    {
+      "uid": "train350",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "2",
+      "score": 1,
+      "tokens": 119,
+      "retry": 0
+    },
+    {
+      "uid": "train408",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "52",
+      "score": 1,
+      "tokens": 148,
+      "retry": 0
+    },
+    {
+      "uid": "train94",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "1200",
+      "score": 0,
+      "tokens": 104,
+      "retry": 0
+    },
+    {
+      "uid": "train491",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "20",
+      "score": 1,
+      "tokens": 162,
+      "retry": 0
+    },
+    {
+      "uid": "train196",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "25",
+      "score": 0,
+      "tokens": 134,
+      "retry": 0
+    },
+    {
+      "uid": "train483",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "144",
+      "score": 0,
+      "tokens": 353,
+      "retry": 1
+    },
+    {
+      "uid": "train440",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "18",
+      "score": 0,
+      "tokens": 87,
+      "retry": 0
+    },
+    {
+      "uid": "train214",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "0",
+      "score": 0,
+      "tokens": 89,
+      "retry": 0
+    },
+    {
+      "uid": "train491",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "20",
+      "score": 1,
+      "tokens": 127,
+      "retry": 0
+    },
+    {
+      "uid": "train182",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "190",
+      "score": 0,
+      "tokens": 179,
+      "retry": 0
+    },
+    {
+      "uid": "train279",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "30",
+      "score": 0,
+      "tokens": 144,
+      "retry": 0
+    },
+    {
+      "uid": "train470",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "52",
+      "score": 1,
+      "tokens": 182,
+      "retry": 0
+    },
+    {
+      "uid": "train182",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "190",
+      "score": 0,
+      "tokens": 159,
+      "retry": 0
+    },
+    {
+      "uid": "train408",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "272",
+      "score": 0,
+      "tokens": 116,
+      "retry": 0
+    },
+    {
+      "uid": "train94",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "1200",
+      "score": 0,
+      "tokens": 84,
+      "retry": 0
+    },
+    {
+      "uid": "train86",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "6",
+      "score": 1,
+      "tokens": 92,
+      "retry": 0
+    },
+    {
+      "uid": "train483",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "84",
+      "score": 0,
+      "tokens": 155,
+      "retry": 0
+    },
+    {
+      "uid": "train279",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "30",
+      "score": 0,
+      "tokens": 109,
+      "retry": 0
+    },
+    {
+      "uid": "train86",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "4",
+      "score": 0,
+      "tokens": 127,
+      "retry": 0
+    },
+    {
+      "uid": "train178",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "95/4",
+      "score": 0,
+      "tokens": 142,
+      "retry": 0
+    },
+    {
+      "uid": "train467",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "6",
+      "score": 1,
+      "tokens": 193,
+      "retry": 0
+    },
+    {
+      "uid": "train179",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "42",
+      "score": 1,
+      "tokens": 143,
+      "retry": 0
+    },
+    {
+      "uid": "train483",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "108",
+      "score": 0,
+      "tokens": 393,
+      "retry": 1
+    },
+    {
+      "uid": "train9",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "880",
+      "score": 0,
+      "tokens": 138,
+      "retry": 0
+    },
+    {
+      "uid": "train469",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "400",
+      "score": 0,
+      "tokens": 169,
+      "retry": 0
+    },
+    {
+      "uid": "train396",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "77",
+      "score": 1,
+      "tokens": 115,
+      "retry": 0
+    },
+    {
+      "uid": "train9",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "414",
+      "score": 0,
+      "tokens": 174,
+      "retry": 0
+    },
+    {
+      "uid": "train14",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "5",
+      "score": 1,
+      "tokens": 144,
+      "retry": 0
+    },
+    {
+      "uid": "train179",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "42",
+      "score": 1,
+      "tokens": 163,
+      "retry": 0
+    },
+    {
+      "uid": "train489",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "12",
+      "score": 1,
+      "tokens": 181,
+      "retry": 0
+    },
+    {
+      "uid": "train433",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "1140",
+      "score": 1,
+      "tokens": 143,
+      "retry": 0
+    },
+    {
+      "uid": "train470",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "52",
+      "score": 1,
+      "tokens": 162,
+      "retry": 0
+    },
+    {
+      "uid": "train9",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "414",
+      "score": 0,
+      "tokens": 188,
+      "retry": 0
+    },
+    {
+      "uid": "train94",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "1200",
+      "score": 0,
+      "tokens": 119,
+      "retry": 0
+    },
+    {
+      "uid": "train423",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "28",
+      "score": 1,
+      "tokens": 155,
+      "retry": 0
+    },
+    {
+      "uid": "train279",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "30",
+      "score": 0,
+      "tokens": 164,
+      "retry": 0
+    },
+    {
+      "uid": "train470",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "60",
+      "score": 0,
+      "tokens": 217,
+      "retry": 0
+    },
+    {
+      "uid": "train6",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "48",
+      "score": 1,
+      "tokens": 129,
+      "retry": 0
+    },
+    {
+      "uid": "train179",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "42",
+      "score": 1,
+      "tokens": 198,
+      "retry": 0
+    },
+    {
+      "uid": "train469",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "400",
+      "score": 0,
+      "tokens": 189,
+      "retry": 0
+    },
+    {
+      "uid": "train433",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "1140",
+      "score": 1,
+      "tokens": 128,
+      "retry": 0
+    },
+    {
+      "uid": "train94",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "1200",
+      "score": 0,
+      "tokens": 139,
+      "retry": 0
+    },
+    {
+      "uid": "train19",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "500",
+      "score": 0,
+      "tokens": 133,
+      "retry": 0
+    },
+    {
+      "uid": "train423",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "28",
+      "score": 1,
+      "tokens": 141,
+      "retry": 0
+    },
+    {
+      "uid": "train279",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "126",
+      "score": 1,
+      "tokens": 144,
+      "retry": 0
+    },
+    {
+      "uid": "train483",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "84",
+      "score": 0,
+      "tokens": 135,
+      "retry": 0
+    },
+    {
+      "uid": "train489",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "12",
+      "score": 1,
+      "tokens": 126,
+      "retry": 0
+    },
+    {
+      "uid": "train196",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "23",
+      "score": 0,
+      "tokens": 79,
+      "retry": 0
+    },
+    {
+      "uid": "train467",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "6",
+      "score": 1,
+      "tokens": 173,
+      "retry": 0
+    },
+    {
+      "uid": "train467",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "6",
+      "score": 1,
+      "tokens": 138,
+      "retry": 0
+    },
+    {
+      "uid": "train423",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "28",
+      "score": 1,
+      "tokens": 176,
+      "retry": 0
+    },
+    {
+      "uid": "train6",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "48",
+      "score": 1,
+      "tokens": 167,
+      "retry": 0
+    },
+    {
+      "uid": "train396",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "77",
+      "score": 1,
+      "tokens": 174,
+      "retry": 0
+    },
+    {
+      "uid": "train423",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "28",
+      "score": 1,
+      "tokens": 121,
+      "retry": 0
+    },
+    {
+      "uid": "train178",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "123/4",
+      "score": 0,
+      "tokens": 177,
+      "retry": 0
+    },
+    {
+      "uid": "train489",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "12",
+      "score": 1,
+      "tokens": 161,
+      "retry": 0
+    },
+    {
+      "uid": "train396",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "77",
+      "score": 1,
+      "tokens": 146,
+      "retry": 0
+    },
+    {
+      "uid": "train14",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "5",
+      "score": 1,
+      "tokens": 124,
+      "retry": 0
+    },
+    {
+      "uid": "train408",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "272",
+      "score": 0,
+      "tokens": 151,
+      "retry": 0
+    },
+    {
+      "uid": "train469",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "800",
+      "score": 0,
+      "tokens": 123,
+      "retry": 0
+    },
+    {
+      "uid": "train491",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "20",
+      "score": 1,
+      "tokens": 182,
+      "retry": 0
+    },
+    {
+      "uid": "train440",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "18",
+      "score": 0,
+      "tokens": 107,
+      "retry": 0
+    },
+    {
+      "uid": "train433",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "1140",
+      "score": 1,
+      "tokens": 163,
+      "retry": 0
+    },
+    {
+      "uid": "train350",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "2",
+      "score": 1,
+      "tokens": 175,
+      "retry": 0
+    },
+    {
+      "uid": "train9",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "880",
+      "score": 0,
+      "tokens": 118,
+      "retry": 0
+    },
+    {
+      "uid": "train179",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "42",
+      "score": 1,
+      "tokens": 178,
+      "retry": 0
+    },
+    {
+      "uid": "train196",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "25",
+      "score": 0,
+      "tokens": 114,
+      "retry": 0
+    },
+    {
+      "uid": "train467",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "6",
+      "score": 1,
+      "tokens": 158,
+      "retry": 0
+    },
+    {
+      "uid": "train469",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "1600",
+      "score": 0,
+      "tokens": 151,
+      "retry": 0
+    },
+    {
+      "uid": "train19",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "16",
+      "score": 1,
+      "tokens": 163,
+      "retry": 0
+    },
+    {
+      "uid": "train408",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "52",
+      "score": 1,
+      "tokens": 183,
+      "retry": 0
+    },
+    {
+      "uid": "train489",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "12",
+      "score": 1,
+      "tokens": 146,
+      "retry": 0
+    },
+    {
+      "uid": "train440",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "18",
+      "score": 0,
+      "tokens": 122,
+      "retry": 0
+    },
+    {
+      "uid": "train214",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "0",
+      "score": 0,
+      "tokens": 144,
+      "retry": 0
+    },
+    {
+      "uid": "train19",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "16",
+      "score": 1,
+      "tokens": 128,
+      "retry": 0
+    },
+    {
+      "uid": "train214",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "12",
+      "score": 0,
+      "tokens": 118,
+      "retry": 0
+    },
+    {
+      "uid": "train86",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "4",
+      "score": 0,
+      "tokens": 147,
+      "retry": 0
+    },
+    {
+      "uid": "train470",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "60",
+      "score": 0,
+      "tokens": 197,
+      "retry": 0
+    },
+    {
+      "uid": "train396",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "77",
+      "score": 1,
+      "tokens": 131,
+      "retry": 0
+    },
+    {
+      "uid": "train86",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "7",
+      "score": 0,
+      "tokens": 112,
+      "retry": 0
+    },
+    {
+      "uid": "train350",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "2",
+      "score": 1,
+      "tokens": 140,
+      "retry": 0
+    },
+    {
+      "uid": "train440",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "18",
+      "score": 0,
+      "tokens": 142,
+      "retry": 0
+    },
+    {
+      "uid": "train182",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "190",
+      "score": 0,
+      "tokens": 194,
+      "retry": 0
+    },
+    {
+      "uid": "train6",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "48",
+      "score": 1,
+      "tokens": 109,
+      "retry": 0
+    },
+    {
+      "uid": "train214",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "0",
+      "score": 0,
+      "tokens": 109,
+      "retry": 0
+    },
+    {
+      "uid": "train182",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "190",
+      "score": 0,
+      "tokens": 214,
+      "retry": 0
+    },
+    {
+      "uid": "train19",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "208",
+      "score": 0,
+      "tokens": 179,
+      "retry": 0
+    },
+    {
+      "uid": "train196",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "23",
+      "score": 0,
+      "tokens": 99,
+      "retry": 0
+    },
+    {
+      "uid": "train491",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "20",
+      "score": 1,
+      "tokens": 147,
+      "retry": 0
+    },
+    {
+      "uid": "train14",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "5",
+      "score": 1,
+      "tokens": 109,
+      "retry": 0
+    },
+    {
+      "uid": "train178",
+      "group": "rate",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "95/4",
+      "score": 0,
+      "tokens": 162,
+      "retry": 0
+    },
+    {
+      "uid": "train350",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "2",
+      "score": 1,
+      "tokens": 154,
+      "retry": 0
+    },
+    {
+      "uid": "train6",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "48",
+      "score": 1,
+      "tokens": 147,
+      "retry": 0
+    },
+    {
+      "uid": "train433",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "1140",
+      "score": 1,
+      "tokens": 108,
+      "retry": 0
+    },
+    {
+      "uid": "train14",
+      "group": "quantity",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "5",
+      "score": 1,
+      "tokens": 89,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "140",
+      "score": 0,
+      "tokens": 82,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "224",
+      "score": 0,
+      "tokens": 127,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "30",
+      "score": 0,
+      "tokens": 192,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "15",
+      "score": 1,
+      "tokens": 133,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "125",
+      "score": 0,
+      "tokens": 161,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "120",
+      "score": 1,
+      "tokens": 141,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "1920",
+      "score": 1,
+      "tokens": 194,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "694",
+      "score": 1,
+      "tokens": 276,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "243",
+      "score": 1,
+      "tokens": 161,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "34",
+      "score": 0,
+      "tokens": 235,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "14",
+      "score": 1,
+      "tokens": 140,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "160",
+      "score": 0,
+      "tokens": 171,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "108",
+      "score": 0,
+      "tokens": 138,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "694",
+      "score": 1,
+      "tokens": 144,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "21",
+      "score": 1,
+      "tokens": 135,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "30",
+      "score": 0,
+      "tokens": 137,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "694",
+      "score": 1,
+      "tokens": 126,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "160",
+      "score": 0,
+      "tokens": 136,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "10",
+      "score": 0,
+      "tokens": 100,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "95",
+      "score": 1,
+      "tokens": 184,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "390",
+      "score": 0,
+      "tokens": 193,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "32",
+      "score": 0,
+      "tokens": 153,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "5",
+      "score": 1,
+      "tokens": 126,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "224",
+      "score": 0,
+      "tokens": 149,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "34",
+      "score": 0,
+      "tokens": 119,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "21",
+      "score": 1,
+      "tokens": 241,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "120",
+      "score": 0,
+      "tokens": 99,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "192",
+      "score": 0,
+      "tokens": 155,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "14",
+      "score": 1,
+      "tokens": 140,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "34",
+      "score": 0,
+      "tokens": 123,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "160",
+      "score": 0,
+      "tokens": 289,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "220",
+      "score": 0,
+      "tokens": 157,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "32",
+      "score": 0,
+      "tokens": 149,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "32",
+      "score": 0,
+      "tokens": 118,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "32",
+      "score": 0,
+      "tokens": 134,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "5",
+      "score": 1,
+      "tokens": 126,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "1920",
+      "score": 1,
+      "tokens": 174,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "21",
+      "score": 1,
+      "tokens": 121,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "30",
+      "score": 1,
+      "tokens": 116,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "224",
+      "score": 0,
+      "tokens": 143,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "5",
+      "score": 1,
+      "tokens": 140,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "10",
+      "score": 0,
+      "tokens": 131,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "120",
+      "score": 0,
+      "tokens": 246,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "30",
+      "score": 1,
+      "tokens": 263,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "30",
+      "score": 1,
+      "tokens": 158,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "220",
+      "score": 0,
+      "tokens": 122,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "10",
+      "score": 0,
+      "tokens": 118,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "140",
+      "score": 0,
+      "tokens": 117,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "125",
+      "score": 0,
+      "tokens": 146,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "34",
+      "score": 0,
+      "tokens": 108,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "83",
+      "score": 1,
+      "tokens": 136,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "120",
+      "score": 0,
+      "tokens": 130,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "243",
+      "score": 1,
+      "tokens": 148,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "34",
+      "score": 0,
+      "tokens": 88,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "5",
+      "score": 1,
+      "tokens": 126,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "243",
+      "score": 1,
+      "tokens": 190,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "90",
+      "score": 0,
+      "tokens": 206,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "14",
+      "score": 1,
+      "tokens": 249,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "34",
+      "score": 0,
+      "tokens": 109,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "95",
+      "score": 1,
+      "tokens": 164,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "14249/3",
+      "score": 0,
+      "tokens": 156,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "21",
+      "score": 1,
+      "tokens": 311,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "243",
+      "score": 1,
+      "tokens": 170,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "15",
+      "score": 1,
+      "tokens": 146,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "1/2",
+      "score": 0,
+      "tokens": 182,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "140",
+      "score": 0,
+      "tokens": 137,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "120",
+      "score": 1,
+      "tokens": 155,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "15/2",
+      "score": 0,
+      "tokens": 471,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "224",
+      "score": 0,
+      "tokens": 276,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "14",
+      "score": 1,
+      "tokens": 123,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "95",
+      "score": 1,
+      "tokens": 312,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "14249/3",
+      "score": 0,
+      "tokens": 170,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "21",
+      "score": 1,
+      "tokens": 185,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "120",
+      "score": 0,
+      "tokens": 141,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "30",
+      "score": 1,
+      "tokens": 137,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "30",
+      "score": 1,
+      "tokens": 142,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "243",
+      "score": 1,
+      "tokens": 155,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "15/2",
+      "score": 0,
+      "tokens": 150,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "none",
+      "pred": "192",
+      "score": 0,
+      "tokens": 124,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "15/4",
+      "score": 0,
+      "tokens": 95,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "15/4",
+      "score": 0,
+      "tokens": 116,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "100",
+      "score": 0,
+      "tokens": 229,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "160",
+      "score": 0,
+      "tokens": 162,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "83",
+      "score": 1,
+      "tokens": 283,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "192",
+      "score": 0,
+      "tokens": 271,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "1920",
+      "score": 1,
+      "tokens": 159,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "21",
+      "score": 1,
+      "tokens": 199,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "120",
+      "score": 0,
+      "tokens": 130,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "5",
+      "score": 1,
+      "tokens": 160,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "14249/3",
+      "score": 0,
+      "tokens": 151,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "243",
+      "score": 1,
+      "tokens": 130,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "30",
+      "score": 1,
+      "tokens": 147,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "140",
+      "score": 0,
+      "tokens": 113,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "21",
+      "score": 1,
+      "tokens": 195,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "30",
+      "score": 0,
+      "tokens": 157,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "243",
+      "score": 1,
+      "tokens": 282,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "83",
+      "score": 1,
+      "tokens": 156,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "694",
+      "score": 1,
+      "tokens": 147,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "120",
+      "score": 1,
+      "tokens": 184,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "32",
+      "score": 0,
+      "tokens": 138,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "11/2",
+      "score": 0,
+      "tokens": 115,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "21",
+      "score": 1,
+      "tokens": 94,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "192",
+      "score": 0,
+      "tokens": 145,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "90",
+      "score": 0,
+      "tokens": 186,
+      "retry": 0
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "21",
+      "score": 1,
+      "tokens": 185,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "224",
+      "score": 0,
+      "tokens": 150,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "694",
+      "score": 1,
+      "tokens": 160,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "21",
+      "score": 1,
+      "tokens": 115,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "45/4",
+      "score": 0,
+      "tokens": 164,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "45/4",
+      "score": 0,
+      "tokens": 144,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "15",
+      "score": 1,
+      "tokens": 133,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "14",
+      "score": 1,
+      "tokens": 102,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "21",
+      "score": 1,
+      "tokens": 120,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "694",
+      "score": 1,
+      "tokens": 161,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "9/2",
+      "score": 0,
+      "tokens": 242,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "15",
+      "score": 0,
+      "tokens": 247,
+      "retry": 0
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "120",
+      "score": 0,
+      "tokens": 120,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "120",
+      "score": 1,
+      "tokens": 123,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "95",
+      "score": 1,
+      "tokens": 180,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "15/2",
+      "score": 0,
+      "tokens": 126,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "B",
+      "pred": "694",
+      "score": 1,
+      "tokens": 146,
+      "retry": 0
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "15",
+      "score": 1,
+      "tokens": 136,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "32",
+      "score": 0,
+      "tokens": 173,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "10",
+      "score": 0,
+      "tokens": 120,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "14",
+      "score": 1,
+      "tokens": 160,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "120",
+      "score": 1,
+      "tokens": 143,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "34",
+      "score": 0,
+      "tokens": 143,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "none",
+      "pred": "5",
+      "score": 1,
+      "tokens": 105,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "5/2",
+      "score": 0,
+      "tokens": 137,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "32",
+      "score": 0,
+      "tokens": 265,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "132",
+      "score": 1,
+      "tokens": 183,
+      "retry": 0
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "694",
+      "score": 1,
+      "tokens": 181,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "14",
+      "score": 1,
+      "tokens": 125,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "108",
+      "score": 0,
+      "tokens": 154,
+      "retry": 0
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "192",
+      "score": 0,
+      "tokens": 145,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "224",
+      "score": 0,
+      "tokens": 178,
+      "retry": 0
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "34",
+      "score": 0,
+      "tokens": 123,
+      "retry": 0
+    },
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "10",
+      "score": 0,
+      "tokens": 121,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "21",
+      "score": 1,
+      "tokens": 155,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "100",
+      "score": 0,
+      "tokens": 98,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "A",
+      "pred": "112",
+      "score": 1,
+      "tokens": 154,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "B",
+      "pred": "140",
+      "score": 0,
+      "tokens": 102,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "5",
+      "score": 1,
+      "tokens": 137,
+      "retry": 0
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "160",
+      "score": 0,
+      "tokens": 191,
+      "retry": 0
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "95",
+      "score": 1,
+      "tokens": 186,
+      "retry": 0
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "5",
+      "score": 1,
+      "tokens": 253,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "120",
+      "score": 1,
+      "tokens": 270,
+      "retry": 0
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "21",
+      "score": 1,
+      "tokens": 131,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "83",
+      "score": 1,
+      "tokens": 191,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "30",
+      "score": 1,
+      "tokens": 151,
+      "retry": 0
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "140",
+      "score": 0,
+      "tokens": 103,
+      "retry": 0
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "83",
+      "score": 1,
+      "tokens": 167,
+      "retry": 0
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "224",
+      "score": 0,
+      "tokens": 160,
+      "retry": 0
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "13",
+      "score": 0,
+      "tokens": 123,
+      "retry": 0
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "243",
+      "score": 1,
+      "tokens": 151,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "70",
+      "score": 0,
+      "tokens": 138,
+      "retry": 0
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "32",
+      "score": 0,
+      "tokens": 139,
+      "retry": 0
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "30",
+      "score": 1,
+      "tokens": 171,
+      "retry": 0
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "15/4",
+      "score": 0,
+      "tokens": 130,
+      "retry": 0
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "A",
+      "pred": "120",
+      "score": 1,
+      "tokens": 164,
+      "retry": 0
+    }
+  ],
+  "order": [
+    "train489",
+    "train469",
+    "train86",
+    "train94",
+    "train214",
+    "train182",
+    "train14",
+    "train19",
+    "train196",
+    "train178",
+    "train440",
+    "train408",
+    "train433",
+    "train179",
+    "train6",
+    "train396",
+    "train491",
+    "train470",
+    "train467",
+    "train9",
+    "train279",
+    "train483",
+    "train350",
+    "train423"
+  ],
+  "refine": [
+    {
+      "uid": "gh320",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "8",
+      "score": 1,
+      "tokens": 227,
+      "retry": 0,
+      "feedback_cost": 190,
+      "draft_tokens": 100
+    },
+    {
+      "uid": "gh455",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "320",
+      "score": 0,
+      "tokens": 164,
+      "retry": 0,
+      "feedback_cost": 127,
+      "draft_tokens": 124
+    },
+    {
+      "uid": "gh447",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "5",
+      "score": 1,
+      "tokens": 174,
+      "retry": 0,
+      "feedback_cost": 137,
+      "draft_tokens": 105
+    },
+    {
+      "uid": "gh229",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "21",
+      "score": 1,
+      "tokens": 312,
+      "retry": 0,
+      "feedback_cost": 297,
+      "draft_tokens": 137
+    },
+    {
+      "uid": "gh169",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "120",
+      "score": 1,
+      "tokens": 175,
+      "retry": 0,
+      "feedback_cost": 138,
+      "draft_tokens": 82
+    },
+    {
+      "uid": "gh57",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "83",
+      "score": 1,
+      "tokens": 201,
+      "retry": 0,
+      "feedback_cost": 154,
+      "draft_tokens": 136
+    },
+    {
+      "uid": "gh468",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "120",
+      "score": 1,
+      "tokens": 162,
+      "retry": 0,
+      "feedback_cost": 107,
+      "draft_tokens": 123
+    },
+    {
+      "uid": "gh497",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "224",
+      "score": 0,
+      "tokens": 230,
+      "retry": 0,
+      "feedback_cost": 176,
+      "draft_tokens": 127
+    },
+    {
+      "uid": "gh55",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "14",
+      "score": 1,
+      "tokens": 177,
+      "retry": 0,
+      "feedback_cost": 137,
+      "draft_tokens": 102
+    },
+    {
+      "uid": "gh75",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "32",
+      "score": 0,
+      "tokens": 171,
+      "retry": 0,
+      "feedback_cost": 134,
+      "draft_tokens": 118
+    },
+    {
+      "uid": "gh352",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "21",
+      "score": 1,
+      "tokens": 189,
+      "retry": 0,
+      "feedback_cost": 149,
+      "draft_tokens": 94
+    },
+    {
+      "uid": "gh182",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "34",
+      "score": 0,
+      "tokens": 130,
+      "retry": 0,
+      "feedback_cost": 93,
+      "draft_tokens": 88
+    },
+    {
+      "uid": "gh78",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "9/2",
+      "score": 0,
+      "tokens": 162,
+      "retry": 0,
+      "feedback_cost": 123,
+      "draft_tokens": 95
+    },
+    {
+      "uid": "gh11",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "694",
+      "score": 1,
+      "tokens": 218,
+      "retry": 0,
+      "feedback_cost": 180,
+      "draft_tokens": 126
+    },
+    {
+      "uid": "gh148",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "22",
+      "score": 0,
+      "tokens": 156,
+      "retry": 0,
+      "feedback_cost": 119,
+      "draft_tokens": 116
+    },
+    {
+      "uid": "gh174",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "47499/500",
+      "score": 0,
+      "tokens": 264,
+      "retry": 0,
+      "feedback_cost": 214,
+      "draft_tokens": 164
+    },
+    {
+      "uid": "gh26",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "243",
+      "score": 1,
+      "tokens": 199,
+      "retry": 0,
+      "feedback_cost": 161,
+      "draft_tokens": 130
+    },
+    {
+      "uid": "gh430",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "124",
+      "score": 0,
+      "tokens": 206,
+      "retry": 0,
+      "feedback_cost": 167,
+      "draft_tokens": 136
+    },
+    {
+      "uid": "gh473",
+      "group": "quantity",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "120",
+      "score": 0,
+      "tokens": 170,
+      "retry": 0,
+      "feedback_cost": 127,
+      "draft_tokens": 99
+    },
+    {
+      "uid": "gh175",
+      "group": "rate",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "110",
+      "score": 0,
+      "tokens": 167,
+      "retry": 0,
+      "feedback_cost": 116,
+      "draft_tokens": 133
+    }
+  ],
+  "outcomes": {
+    "train472": "11",
+    "train436": "22",
+    "train255": "25",
+    "train222": "59",
+    "train68": "90",
+    "train72": "54",
+    "train489": "12",
+    "train469": "6400",
+    "train86": "6",
+    "train94": "60",
+    "train214": "18",
+    "train182": "230",
+    "train14": "5",
+    "train19": "16",
+    "train196": "15",
+    "train178": "23",
+    "train440": "19",
+    "train408": "52",
+    "train433": "1140",
+    "train179": "42",
+    "train6": "48",
+    "train396": "77",
+    "train491": "20",
+    "train470": "52",
+    "train467": "6",
+    "train9": "990",
+    "train279": "126",
+    "train483": "36",
+    "train350": "2",
+    "train423": "28",
+    "gh320": "8",
+    "gh455": "1920",
+    "gh447": "5",
+    "gh229": "21",
+    "gh169": "120",
+    "gh57": "83",
+    "gh468": "120",
+    "gh497": "112",
+    "gh55": "14",
+    "gh75": "60",
+    "gh352": "21",
+    "gh182": "23",
+    "gh78": "6",
+    "gh11": "694",
+    "gh148": "30",
+    "gh174": "95",
+    "gh26": "243",
+    "gh430": "132",
+    "gh473": "10",
+    "gh175": "15"
+  },
+  "groups": {
+    "train472": "quantity",
+    "train436": "rate",
+    "train255": "quantity",
+    "train222": "rate",
+    "train68": "quantity",
+    "train72": "rate",
+    "train489": "quantity",
+    "train469": "rate",
+    "train86": "quantity",
+    "train94": "rate",
+    "train214": "quantity",
+    "train182": "rate",
+    "train14": "quantity",
+    "train19": "rate",
+    "train196": "quantity",
+    "train178": "rate",
+    "train440": "quantity",
+    "train408": "rate",
+    "train433": "quantity",
+    "train179": "rate",
+    "train6": "quantity",
+    "train396": "rate",
+    "train491": "quantity",
+    "train470": "rate",
+    "train467": "quantity",
+    "train9": "rate",
+    "train279": "quantity",
+    "train483": "rate",
+    "train350": "quantity",
+    "train423": "rate",
+    "gh320": "quantity",
+    "gh455": "rate",
+    "gh447": "quantity",
+    "gh229": "rate",
+    "gh169": "quantity",
+    "gh57": "rate",
+    "gh468": "quantity",
+    "gh497": "rate",
+    "gh55": "quantity",
+    "gh75": "rate",
+    "gh352": "quantity",
+    "gh182": "rate",
+    "gh78": "quantity",
+    "gh11": "rate",
+    "gh148": "quantity",
+    "gh174": "rate",
+    "gh26": "quantity",
+    "gh430": "rate",
+    "gh473": "quantity",
+    "gh175": "rate"
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReversalAgent Lab · 经验反转实验室</title>
+<style>
+:root{--deep:#112e39;--green:#006e60;--cyan:#a8f0d2;--pale:#e1f5ed;--gray:#516a73;--line:#d9e2e0;--bg:#f3f6f5;--bad:#ab4225}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--deep);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,nav>div{max-width:1200px;margin:auto;padding:0 30px}
+header{background:var(--deep);color:white;padding:25px 0 32px}
+.logo,.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{color:var(--cyan);font-size:13px;letter-spacing:1.2px;font-weight:600}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.24;margin:22px 0 7px;letter-spacing:-1px}header p{color:#d2e6e3;margin:0}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:8px 0}p{margin:7px 0 15px}
+nav{position:sticky;top:0;z-index:2;background:white;border-bottom:1px solid var(--line)}
+nav>div{display:flex;gap:27px;overflow:auto}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{padding:7px 13px;background:white;border:1px solid var(--line);border-radius:7px}
+button:hover,select:hover{border-color:var(--green);color:var(--green)}
+nav button{background:transparent;white-space:nowrap;border:none;border-radius:0;padding:15px 0 12px;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{border-color:var(--green);color:var(--green);font-weight:bold}
+main{padding-top:21px;padding-bottom:40px}
+article,.item{background:white;border:1px solid var(--line);padding:23px 24px;border-radius:13px;min-width:0;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid article{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.item{margin:0;padding:17px 20px}strong.big{font-size:30px;display:block;line-height:1.45}
+small,.note{font-size:13px;color:var(--gray)}.tag{display:inline-block;background:var(--pale);color:var(--green);border-radius:6px;padding:4px 9px;font-size:13px}
+.g{color:var(--green)}.r{color:var(--bad)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:10px 13px;border-bottom:1px solid #e5ebea}
+td:first-child,th:first-child{text-align:left}th{color:var(--gray);font-weight:500;background:#f3f7f7}tr.current{background:var(--pale);font-weight:600}
+tr:hover{background:#edf5f1}
+.bar{display:flex;align-items:center;gap:14px;min-width:140px;justify-content:flex-end}
+.track{background:#ebf0ef;border-radius:2px;height:8px;flex:1;overflow:hidden}
+.track b{display:block;background:var(--green);height:100%}.bar span{min-width:63px}
+.caption{background:#edf6f3;border-left:3px solid var(--green);padding:12px 15px;margin:18px 0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+input[type=range]{width:100%;accent-color:var(--green)}
+svg{width:100%;display:block;font-family:inherit}select{max-width:100%}
+.mono{font:13px Consolas,monospace}.detail{overflow-wrap:anywhere;white-space:normal}
+[hidden]{display:none!important}
+@media(max-width:770px){main,header>div,nav>div{padding-left:14px;padding-right:14px}.grid{grid-template-columns:100%}.kpis{grid-template-columns:1fr 1fr}.item,article{padding:15px}nav>div{gap:18px}.big{font-size:23px!important}td,th{padding:9px}.logo{font-size:11px}header{padding:18px 0}select{font-size:14px}}
+</style></head><body>
+<header><div><div class="logo"><span>REVERSAL / AGENT　 02</span><span>●　离线实验记录　·　GLM-4-Flash</span></div>
+<h1>两条经验一起用，效果会更好吗？</h1><p>从一条经验的产生，到选择是否采用，逐题检查每个决定。</p></div></header>
+<nav><div id="tabs"></div></nav>
+<main><div class="row"><label>基准任务　<select id="ds"></select></label><span class="note" id="status"></span></div>
+<section id="app"></section>
+<footer class="note">ReversalAgent V2.0　 /　离线回放，切换视图不会调用模型。百分比按未舍入得分计算。</footer></main>
+<script>
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id);
+const fmt=n=>(n*100).toFixed(2)+'%', num=n=>n.toLocaleString('en-US'), dec=n=>n.toFixed(3);
+const safe=x=>String(x??'未解析').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const titles={gsm:'GSM8K',svamp:'SVAMP',hot:'HotpotQA',aime:'AIME'};
+const label={none:'无经验',Naive:'全部反思',Retrieve:'相似检索',Recent:'最近反思',ACE:'ACE 适配版',Refine:'Self-Refine',A:'仅 A',B:'仅 B',AB:'A + B',global:'全局选择',context:'直接分组',interaction:'只查交互',switch:'只查胜负',dual:'双判据',V2:'ReversalAgent V2'};
+for(let k in titles) if(!data[k]) delete titles[k]; const group={bridge:'实体关联',comparison:'比较词命中',count:'计数与概率',other:'其他题型',rate:'比率词命中',quantity:'一般数量'};
+const names=['结果总览','经验演化','交互关系','逐题对比','成本与消融','受控实验'];
+let tab=0,ds='hot',step=5,vs='ACE',filter='all',which=0;
+function opts(d,v){return Object.entries(d).map(([k,t])=>'<option value="'+k+'" '+(k===v?'selected':'')+'>'+safe(t)+'</option>').join('')}
+function grid(rows){return '<div class="kpis">'+rows.map(([k,v,b])=>'<div class="item"><small>'+k+'</small><strong class="big">'+v+'</strong><small>'+b+'</small></div>').join('')+'</div>'}
+function card(title,body){return '<article><h2>'+title+'</h2>'+body+'</article>'}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr class="'+(row[0]===label.V2?'current':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function bar(n){return '<div class="bar"><div class="track"><b style="width:'+fmt(n)+'"></b></div><span>'+fmt(n)+'</span></div>'}
+function badges(p){return Object.entries(p).map(([g,a])=>'<span class="tag">'+group[g]+' · '+label[a]+'</span>').join(' ')}
+function view(i){tab=i;render()}
+function choose(k){ds=k;$('ds').value=k;filter='all';which=0;render()}
+function render(){
+ $('tabs').innerHTML=names.map((t,i)=>'<button onclick="view('+i+')" aria-selected="'+(i===tab)+'">'+t+'</button>').join('');
+ const {run:r,stats:s}=data[ds],m=s.metrics,p=r.policy,metric=ds==='hot'?'平均 F1':'准确率';
+ const groups=Object.keys(p.groups), methods=['V2','none','Naive','Recent','Retrieve','ACE','Refine','A','B','AB','global','context','interaction','switch','dual'];
+ $('status').textContent='6 道生成经验　/　24 道学习策略　/　20 道独立测试';
+ let out='';
+ if(tab===0){
+ const diff=m.ACE.diff*100;
+ out=grid([[metric,fmt(m.V2.mean),'V2 · 20 道测试题'],['相对 ACE',(diff>0?'+':'')+diff.toFixed(2),'百分点'],['胜 / 平 / 负',m.ACE.wtl.join(' / '),'逐题对比 ACE'],['实验请求',num(s.calls),'含所有对照与重试']]);
+ out+=card('四个任务的留出成绩','<p class="note">点击任务名切换。各任务分别计分，不将 F1 与准确率混成一个总分。</p>'+table(['任务','无经验','ACE','Self-Refine','V2'],Object.keys(titles).map(k=>{let z=data[k].stats.metrics;return ['<button data-set="'+k+'">'+titles[k]+'</button>',fmt(z.none.mean),fmt(z.ACE.mean),fmt(z.Refine.mean),bar(z.V2.mean)]})));
+ out+=card('这次采用了什么经验？',badges(p.policies.V2)+'<div class="caption">当前任务 · 交互反转'+(p.interaction?'触发':'未触发')+'，胜负反转'+(p.switch?'触发':'未触发')+'。相对 ACE 的逐题差值 95% 重采样区间为 ['+m.ACE.ci.map(fmt).join(', ')+']。</div><button onclick="view(3)">查看逐题证据 →</button>');
+ }
+ if(tab===1){
+ out=card('经验库的六次更新','<p class="note">模型先解题，再接收反馈并整理经验。保留最多四条，每个编号指向其来源题。</p>'+table(['种子题','得分','本次处理','更新后保留的来源'],r.seeds.map(e=>[safe(e.uid),fmt(e.score),({accepted:'接纳候选',filtered:'过滤',duplicate:'去重'})[e.status],safe(e.active.join(' · '))]))+'<details><summary>查看原始反思与整理规则</summary>'+r.seeds.map(e=>'<h3>'+safe(e.uid)+'</h3><p class="detail">'+safe(e.reflection)+'</p><p class="g">'+safe(e.rule)+'</p>').join('')+'</details>');
+ const snap=s.curve[step];
+ out+=card('策略学习回放 · '+snap.n+' / 24 题','<input aria-label="学习进度" type="range" min="0" max="5" value="'+step+'" onchange="step=Number(this.value);render()">'+badges(snap.choice)+'<p class="note">滑动查看已学习样本上的各策略均分。小于 12 题 / 类时，反转检测暂不启用。</p>'+table(['题型','无经验','仅 A','仅 B','AB'],groups.map(g=>[group[g],...Object.values(snap.groups[g].means).map(fmt)]))+'<p>下一对学习题的平均分　'+(snap.next==null?'学习结束，策略已冻结':fmt(snap.next))+'</p>'+curve(s.curve,groups));
+ }
+ if(tab===2){
+ out=card('由模型归纳的经验',r.pair.map((e,i)=>'<h3>'+(i?'B':'A')+'　'+group[e.group]+' · '+(e.synthesized?'归纳成功':'沿用已有规则')+'</h3><p class="detail">'+safe(e.rule)+'</p>').join(''));
+ out+='<div class="grid">'+groups.map(g=>{const z=p.groups[g],c=z.ci[0]>0?'#00776d':z.ci[1]<0?'#ab4225':'#697f89';return card(group[g]+' · '+z.n+' 题','<svg viewBox="0 0 410 115"><path d="M60 58 H350" stroke="'+c+'" stroke-dasharray="'+(z.ci[0]<=0&&z.ci[1]>=0?'6 5':'0')+'" stroke-width="3"/><g fill="#112e39"><circle cx="60" cy="58" r="28"/><circle cx="350" cy="58" r="28"/></g><g font-size="18" fill="white" text-anchor="middle"><text x="60" y="65">A</text><text x="350" y="65">B</text><text x="205" y="41" fill="'+c+'">I = '+dec(z.effect)+'</text><text x="205" y="87" font-size="14" fill="'+c+'">['+z.ci.map(dec).join(', ')+']</text></g></svg>'+table(['配置','学习得分'],Object.entries(z.means).map(([k,v])=>[label[k],bar(v)]))) }).join('')+'</div>';
+ out+='<p class="caption">交互值 I = AB − A − B + 无经验。虚线表示区间含零。负值也可能说明信息重复，不能直接判定合用有害。</p>';
+ }
+ if(tab===3){
+ let lookup={};[...r.records,...r.refine].filter(e=>e.stage==='test').forEach(e=>{(lookup[e.uid]??={})[e.arm]=e});
+ let rows=s.tests.map((u,i)=>[u,lookup[u][m.V2.selected[i]],lookup[u][m[vs].selected[i]]]).filter(([u,a,b])=>filter==='all'||(filter==='win'?a.score>b.score:filter==='loss'?a.score<b.score:a.score===b.score));
+ out=card('逐题对比','<div class="row"><label>V2 对比　<select onchange="vs=this.value;render()">'+opts(Object.fromEntries(methods.slice(1).map(x=>[x,label[x]])),vs)+'</select></label><label>筛选　<select onchange="filter=this.value;render()">'+opts({all:'全部',win:'V2 更好',loss:'V2 更差',tie:'相同'},filter)+'</select></label></div><p class="note">共 '+rows.length+' 题。点题号查看提交值与重试情况，问答题支持部分得分。</p>'+table(['题号','题型','V2 得分','对照得分','分差'],rows.map(([u,a,b],i)=>['<button data-id="'+i+'">'+safe(u)+'</button>',group[a.group],fmt(a.score),fmt(b.score),'<span class="'+(a.score<b.score?'r':'g')+'">'+dec(a.score-b.score)+'</span>']))+'<div id="evidence"></div>');
+ window.showRow=i=>{let [u,a,b]=rows[i];$('evidence').innerHTML='<div class="caption detail"><strong>'+safe(u)+'　标准答案　'+safe(r.outcomes[u])+'</strong>'+[a,b].map((e,j)=>'<p>'+(j?label[vs]:'V2')+'　·　'+label[e.arm]+'　提交 '+safe(e.pred)+'　·　末轮重试 '+e.retry+' 次</p>').join('')+'</div>';$('evidence').scrollIntoView({block:'nearest'})}
+ }
+ if(tab===4){
+ out=card('测试成本与完整成本','<p class="note">单位为 tokens。完整成本包括一次建库、适用的组合探索和测试。各行共享结果，不能直接相加。</p>'+table(['方法',metric,'前置成本','测试成本','完整成本','无效输出'],methods.map(k=>[label[k],bar(m[k].mean),num(m[k].setup),num(m[k].cost),num(m[k].full),m[k].invalid])));
+ out+=card('移除模块后，决策改变了吗？',table(['策略',...groups.map(g=>group[g]),metric],methods.slice(-5).concat('V2').map(k=>[label[k],...groups.map(g=>label[p.policies[k][g]]),fmt(m[k].mean)])));
+ }
+ if(tab===5){out=card('确定性程序 · 不使用大模型','<p>把三个数字的不同排列算作一个解，还是多个解？同一批合成题分别运行两套规则，检验判断逻辑。</p>'+table(['构造','交互反转','胜负反转','全局','仅查交互','V2'],Object.entries(data.controls).map(([k,v])=>[k==='redundant'?'等价去重':'互补排序',v.interaction?'是':'否',v.switch?'是':'否',fmt(v.test.global),fmt(v.test.interaction),fmt(v.test.V2)]))+'<h3>互补排序</h3><p>A 要求 a ≤ b，B 要求 b ≤ c。两者合用才得到非递减序列。两类题的交互值同为 +1，最佳做法却相反。</p><h3>等价去重</h3><p>一种规则筛出非递减序列，另一种排序后放入集合。单用任意一条都能去重。</p><div class="caption">每种构造使用 16 对学习题和 16 对留出题。这里给定了题型和操作，结果只检验实现逻辑。</div>')}
+ $('app').innerHTML=out;
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>choose(b.dataset.set));
+ document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>showRow(+b.dataset.id));
+}
+function curve(c,g){
+ return '<svg viewBox="0 0 600 196"><g stroke="#dfebea">'+[22,84,146].map(y=>'<path d="M52 '+y+'H570"/>').join('')+'</g><g fill="#526c71" font-size="12"><text x="6" y="26">100%</text><text x="12" y="89">50%</text><text x="22" y="150">0%</text>'+c.map((p,i)=>'<text x="'+(49+i*101)+'" y="167">'+p.n+'</text>').join('')+'</g>'+g.map((key,i)=>{let col=i?'#ad5229':'#00776d';let points=c.map((t,j)=>[54+101*j,146-124*t.groups[key].means[t.choice[key]]]);return '<polyline fill="none" stroke="'+col+'" stroke-width="2.5" points="'+points.map(x=>x.join(',')).join(' ')+'"/>'+points.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(j===step?6:3)+'" fill="'+col+'"/>').join('')+'<text x="'+(63+i*210)+'" y="190" font-size="12" fill="'+col+'">'+group[key]+' · 所选策略学习均分</text>'}).join('')+'</svg>'}
+$('ds').innerHTML=opts(titles,ds);$('ds').onchange=e=>choose(e.target.value);render()
+</script></body></html>

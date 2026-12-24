@@ -1,0 +1,3160 @@
+{
+  "dataset": "hot",
+  "seeds": [
+    {
+      "uid": "hot440",
+      "group": "bridge",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "Yarmouth, Maine",
+      "score": 1.0,
+      "tokens": 608,
+      "retry": 0,
+      "reflection": "Proposed answer may be correct, but verify the current status of the globe.",
+      "rule": "Verify status",
+      "write_tokens": 146,
+      "status": "filtered",
+      "active": [],
+      "reflection_tokens": 90
+    },
+    {
+      "uid": "hot437",
+      "group": "comparison",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "United States",
+      "score": 0.0,
+      "tokens": 507,
+      "retry": 0,
+      "reflection": "Proposed answer may be too vague; always specify the country's full name for clarity.",
+      "rule": "Identify the country's full name.",
+      "write_tokens": 143,
+      "status": "accepted",
+      "active": [
+        "hot437"
+      ],
+      "reflection_tokens": 79
+    },
+    {
+      "uid": "hot227",
+      "group": "bridge",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "writer",
+      "score": 0.0,
+      "tokens": 348,
+      "retry": 0,
+      "reflection": "Misidentifying the specific genre or role within a profession.",
+      "rule": "Identify the genre or role accurately.",
+      "write_tokens": 132,
+      "status": "accepted",
+      "active": [
+        "hot227",
+        "hot437"
+      ],
+      "reflection_tokens": 73
+    },
+    {
+      "uid": "hot223",
+      "group": "comparison",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "La Plaza Mall",
+      "score": 1.0,
+      "tokens": 402,
+      "retry": 0,
+      "reflection": "Proposed answer may be based on assumption rather than fact.",
+      "rule": "Assess assumptions.",
+      "write_tokens": 136,
+      "status": "filtered",
+      "active": [
+        "hot227",
+        "hot437"
+      ],
+      "reflection_tokens": 82
+    },
+    {
+      "uid": "hot55",
+      "group": "bridge",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "England",
+      "score": 1.0,
+      "tokens": 380,
+      "retry": 0,
+      "reflection": "Proposed answer: England Correct answer: England Reusable method or pitfall: Always verify the location of a stadium by country before answering.",
+      "rule": "Confirm country location of stadium.",
+      "write_tokens": 188,
+      "status": "accepted",
+      "active": [
+        "hot227",
+        "hot437",
+        "hot55"
+      ],
+      "reflection_tokens": 115
+    },
+    {
+      "uid": "hot62",
+      "group": "comparison",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "Boston College",
+      "score": 1.0,
+      "tokens": 516,
+      "retry": 0,
+      "reflection": "Look for the location mentioned in the question.",
+      "rule": "Identify the location.",
+      "write_tokens": 130,
+      "status": "filtered",
+      "active": [
+        "hot227",
+        "hot437",
+        "hot55"
+      ],
+      "reflection_tokens": 77
+    }
+  ],
+  "book": [
+    {
+      "id": "hot227",
+      "rule": "Identify the genre or role accurately.",
+      "group": "bridge",
+      "value": 1.5,
+      "seen": 3
+    },
+    {
+      "id": "hot437",
+      "rule": "Identify the country's full name.",
+      "group": "comparison",
+      "value": 1.0,
+      "seen": 4
+    },
+    {
+      "id": "hot55",
+      "rule": "Confirm country location of stadium.",
+      "group": "bridge",
+      "value": 0.5,
+      "seen": 1
+    }
+  ],
+  "pair": [
+    {
+      "group": "bridge",
+      "origin": "hot227",
+      "rule": "Always verify the specific detail before confirming a location or genre.",
+      "synthesized": true,
+      "tokens": 121
+    },
+    {
+      "group": "comparison",
+      "origin": "hot437",
+      "rule": "When comparing two entities in a question, identify the relevant attributes of each entity and assess their equivalence or difference.",
+      "synthesized": true,
+      "tokens": 114
+    }
+  ],
+  "policy": {
+    "groups": {
+      "bridge": {
+        "n": 12,
+        "means": {
+          "none": 0.6666666666666666,
+          "A": 0.6666666666666666,
+          "B": 0.625,
+          "AB": 0.625
+        },
+        "effect": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "advantage": 0.0,
+        "margin_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "comparison": {
+        "n": 12,
+        "means": {
+          "none": 0.85,
+          "A": 0.7666666666666667,
+          "B": 0.7666666666666667,
+          "AB": 0.7666666666666667
+        },
+        "effect": 0.08333333333333333,
+        "ci": [
+          0.0,
+          0.25
+        ],
+        "advantage": 0.0,
+        "margin_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "interaction": false,
+    "switch": false,
+    "policies": {
+      "context": {
+        "bridge": "none",
+        "comparison": "none"
+      },
+      "global": {
+        "bridge": "none",
+        "comparison": "none"
+      },
+      "interaction": {
+        "bridge": "none",
+        "comparison": "none"
+      },
+      "switch": {
+        "bridge": "none",
+        "comparison": "none"
+      },
+      "dual": {
+        "bridge": "none",
+        "comparison": "none"
+      },
+      "V2": {
+        "bridge": "none",
+        "comparison": "none"
+      }
+    }
+  },
+  "records": [
+    {
+      "uid": "hot424",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Beyond the Gates of Splendor",
+      "score": 1.0,
+      "tokens": 412,
+      "retry": 0
+    },
+    {
+      "uid": "hot237",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Hannibal Lecter",
+      "score": 1.0,
+      "tokens": 362,
+      "retry": 0
+    },
+    {
+      "uid": "hot430",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "tennis players",
+      "score": 0.4,
+      "tokens": 201,
+      "retry": 0
+    },
+    {
+      "uid": "hot194",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 254,
+      "retry": 0
+    },
+    {
+      "uid": "hot477",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "ten weeks",
+      "score": 1.0,
+      "tokens": 460,
+      "retry": 0
+    },
+    {
+      "uid": "hot182",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Chile",
+      "score": 1.0,
+      "tokens": 451,
+      "retry": 0
+    },
+    {
+      "uid": "hot267",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Australia",
+      "score": 1.0,
+      "tokens": 448,
+      "retry": 0
+    },
+    {
+      "uid": "hot413",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Tennis",
+      "score": 1.0,
+      "tokens": 228,
+      "retry": 0
+    },
+    {
+      "uid": "hot186",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Mel Gibson as a father.",
+      "score": 0.0,
+      "tokens": 508,
+      "retry": 0
+    },
+    {
+      "uid": "hot477",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "ten weeks",
+      "score": 1.0,
+      "tokens": 448,
+      "retry": 0
+    },
+    {
+      "uid": "hot31",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Aleksander Ford",
+      "score": 1.0,
+      "tokens": 284,
+      "retry": 0
+    },
+    {
+      "uid": "hot433",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "American Pie",
+      "score": 1.0,
+      "tokens": 556,
+      "retry": 0
+    },
+    {
+      "uid": "hot240",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Mark L. Lester",
+      "score": 1.0,
+      "tokens": 354,
+      "retry": 0
+    },
+    {
+      "uid": "hot31",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Aleksander Ford",
+      "score": 1.0,
+      "tokens": 262,
+      "retry": 0
+    },
+    {
+      "uid": "hot430",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "tennis players",
+      "score": 0.4,
+      "tokens": 179,
+      "retry": 0
+    },
+    {
+      "uid": "hot194",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Meadowbank Gold Mine",
+      "score": 1.0,
+      "tokens": 235,
+      "retry": 0
+    },
+    {
+      "uid": "hot90",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Gillette Stadium",
+      "score": 1.0,
+      "tokens": 337,
+      "retry": 0
+    },
+    {
+      "uid": "hot267",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Australia",
+      "score": 1.0,
+      "tokens": 458,
+      "retry": 0
+    },
+    {
+      "uid": "hot433",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "American Pie",
+      "score": 1.0,
+      "tokens": 544,
+      "retry": 0
+    },
+    {
+      "uid": "hot90",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Gillette Stadium",
+      "score": 1.0,
+      "tokens": 349,
+      "retry": 0
+    },
+    {
+      "uid": "hot424",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Beyond the Gates of Splendor",
+      "score": 1.0,
+      "tokens": 378,
+      "retry": 0
+    },
+    {
+      "uid": "hot3",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "American",
+      "score": 1.0,
+      "tokens": 408,
+      "retry": 0
+    },
+    {
+      "uid": "hot416",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Bengals",
+      "score": 0.0,
+      "tokens": 745,
+      "retry": 0
+    },
+    {
+      "uid": "hot267",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Australia",
+      "score": 1.0,
+      "tokens": 470,
+      "retry": 0
+    },
+    {
+      "uid": "hot291",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Amelia Earhart",
+      "score": 1.0,
+      "tokens": 415,
+      "retry": 0
+    },
+    {
+      "uid": "hot110",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Bob Barker",
+      "score": 1.0,
+      "tokens": 267,
+      "retry": 0
+    },
+    {
+      "uid": "hot8",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "2006",
+      "score": 1.0,
+      "tokens": 423,
+      "retry": 0
+    },
+    {
+      "uid": "hot291",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Amelia Earhart",
+      "score": 1.0,
+      "tokens": 405,
+      "retry": 0
+    },
+    {
+      "uid": "hot11",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "no",
+      "score": 0.0,
+      "tokens": 401,
+      "retry": 0
+    },
+    {
+      "uid": "hot416",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Bengals",
+      "score": 0.0,
+      "tokens": 767,
+      "retry": 0
+    },
+    {
+      "uid": "hot476",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Peter Asher",
+      "score": 0.0,
+      "tokens": 586,
+      "retry": 0
+    },
+    {
+      "uid": "hot183",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Institute of Muslim Minority Affairs",
+      "score": 1.0,
+      "tokens": 422,
+      "retry": 0
+    },
+    {
+      "uid": "hot240",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Mark L. Lester",
+      "score": 1.0,
+      "tokens": 332,
+      "retry": 0
+    },
+    {
+      "uid": "hot291",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Amelia Earhart",
+      "score": 1.0,
+      "tokens": 427,
+      "retry": 0
+    },
+    {
+      "uid": "hot194",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 244,
+      "retry": 0
+    },
+    {
+      "uid": "hot45",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Francis Nethersole",
+      "score": 0.8,
+      "tokens": 363,
+      "retry": 0
+    },
+    {
+      "uid": "hot433",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "American Pie",
+      "score": 1.0,
+      "tokens": 578,
+      "retry": 0
+    },
+    {
+      "uid": "hot240",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Mark L. Lester",
+      "score": 1.0,
+      "tokens": 366,
+      "retry": 0
+    },
+    {
+      "uid": "hot398",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Committee of 100 (Delaware)",
+      "score": 0.0,
+      "tokens": 435,
+      "retry": 0
+    },
+    {
+      "uid": "hot416",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Bengals",
+      "score": 0.0,
+      "tokens": 779,
+      "retry": 0
+    },
+    {
+      "uid": "hot110",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Bob Barker",
+      "score": 1.0,
+      "tokens": 289,
+      "retry": 0
+    },
+    {
+      "uid": "hot183",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Institute of Muslim Minority Affairs",
+      "score": 1.0,
+      "tokens": 432,
+      "retry": 0
+    },
+    {
+      "uid": "hot194",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 266,
+      "retry": 0
+    },
+    {
+      "uid": "hot187",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Mara Santangelo",
+      "score": 1.0,
+      "tokens": 307,
+      "retry": 0
+    },
+    {
+      "uid": "hot45",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Francis Nethersole",
+      "score": 0.8,
+      "tokens": 373,
+      "retry": 0
+    },
+    {
+      "uid": "hot433",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "American Pie",
+      "score": 1.0,
+      "tokens": 566,
+      "retry": 0
+    },
+    {
+      "uid": "hot267",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Australia",
+      "score": 1.0,
+      "tokens": 436,
+      "retry": 0
+    },
+    {
+      "uid": "hot476",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 550,
+      "retry": 0
+    },
+    {
+      "uid": "hot182",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Chile",
+      "score": 1.0,
+      "tokens": 417,
+      "retry": 0
+    },
+    {
+      "uid": "hot3",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "American",
+      "score": 1.0,
+      "tokens": 386,
+      "retry": 0
+    },
+    {
+      "uid": "hot3",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "American",
+      "score": 1.0,
+      "tokens": 374,
+      "retry": 0
+    },
+    {
+      "uid": "hot45",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Francis Nethersole",
+      "score": 0.8,
+      "tokens": 385,
+      "retry": 0
+    },
+    {
+      "uid": "hot398",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Committee of 100",
+      "score": 0.0,
+      "tokens": 443,
+      "retry": 0
+    },
+    {
+      "uid": "hot8",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "2006",
+      "score": 1.0,
+      "tokens": 457,
+      "retry": 0
+    },
+    {
+      "uid": "hot45",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Francis Nethersole",
+      "score": 0.8,
+      "tokens": 351,
+      "retry": 0
+    },
+    {
+      "uid": "hot424",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Beyond the Gates of Splendor",
+      "score": 1.0,
+      "tokens": 390,
+      "retry": 0
+    },
+    {
+      "uid": "hot476",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Peter Asher",
+      "score": 0.0,
+      "tokens": 564,
+      "retry": 0
+    },
+    {
+      "uid": "hot8",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "2006",
+      "score": 1.0,
+      "tokens": 435,
+      "retry": 0
+    },
+    {
+      "uid": "hot11",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 379,
+      "retry": 0
+    },
+    {
+      "uid": "hot430",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "tennis players",
+      "score": 0.4,
+      "tokens": 191,
+      "retry": 0
+    },
+    {
+      "uid": "hot110",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Bob Barker",
+      "score": 1.0,
+      "tokens": 255,
+      "retry": 0
+    },
+    {
+      "uid": "hot477",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "10 weeks",
+      "score": 0.5,
+      "tokens": 483,
+      "retry": 0
+    },
+    {
+      "uid": "hot413",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Tennis",
+      "score": 1.0,
+      "tokens": 252,
+      "retry": 0
+    },
+    {
+      "uid": "hot183",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Institute of Muslim Minority Affairs",
+      "score": 1.0,
+      "tokens": 444,
+      "retry": 0
+    },
+    {
+      "uid": "hot237",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Hannibal Lecter",
+      "score": 1.0,
+      "tokens": 396,
+      "retry": 0
+    },
+    {
+      "uid": "hot291",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Amelia Earhart",
+      "score": 1.0,
+      "tokens": 393,
+      "retry": 0
+    },
+    {
+      "uid": "hot416",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Bengals",
+      "score": 0.0,
+      "tokens": 757,
+      "retry": 0
+    },
+    {
+      "uid": "hot182",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Chile",
+      "score": 1.0,
+      "tokens": 429,
+      "retry": 0
+    },
+    {
+      "uid": "hot3",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "American",
+      "score": 1.0,
+      "tokens": 396,
+      "retry": 0
+    },
+    {
+      "uid": "hot110",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Bob Barker",
+      "score": 1.0,
+      "tokens": 277,
+      "retry": 0
+    },
+    {
+      "uid": "hot187",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Mara Santangelo",
+      "score": 1.0,
+      "tokens": 297,
+      "retry": 0
+    },
+    {
+      "uid": "hot430",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "tennis players",
+      "score": 0.4,
+      "tokens": 213,
+      "retry": 0
+    },
+    {
+      "uid": "hot476",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Peter Asher",
+      "score": 0.0,
+      "tokens": 574,
+      "retry": 0
+    },
+    {
+      "uid": "hot413",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "tennis",
+      "score": 1.0,
+      "tokens": 242,
+      "retry": 0
+    },
+    {
+      "uid": "hot186",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Mel Gibson as a father facing foreclosure.",
+      "score": 0.0,
+      "tokens": 544,
+      "retry": 0
+    },
+    {
+      "uid": "hot187",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Mara Santangelo",
+      "score": 1.0,
+      "tokens": 285,
+      "retry": 0
+    },
+    {
+      "uid": "hot186",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Mel Gibson as a father.",
+      "score": 0.0,
+      "tokens": 520,
+      "retry": 0
+    },
+    {
+      "uid": "hot90",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Gillette Stadium",
+      "score": 1.0,
+      "tokens": 371,
+      "retry": 0
+    },
+    {
+      "uid": "hot240",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Mark L. Lester",
+      "score": 1.0,
+      "tokens": 344,
+      "retry": 0
+    },
+    {
+      "uid": "hot8",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "2006",
+      "score": 1.0,
+      "tokens": 445,
+      "retry": 0
+    },
+    {
+      "uid": "hot90",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Gillette Stadium",
+      "score": 1.0,
+      "tokens": 359,
+      "retry": 0
+    },
+    {
+      "uid": "hot237",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Hannibal Lecter",
+      "score": 1.0,
+      "tokens": 384,
+      "retry": 0
+    },
+    {
+      "uid": "hot413",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "tennis",
+      "score": 1.0,
+      "tokens": 264,
+      "retry": 0
+    },
+    {
+      "uid": "hot31",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Aleksander Ford",
+      "score": 1.0,
+      "tokens": 274,
+      "retry": 0
+    },
+    {
+      "uid": "hot398",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "H. Samuel",
+      "score": 0.0,
+      "tokens": 408,
+      "retry": 0
+    },
+    {
+      "uid": "hot186",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Mel Gibson as a father facing foreclosure.",
+      "score": 0.0,
+      "tokens": 532,
+      "retry": 0
+    },
+    {
+      "uid": "hot31",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Aleksander Ford",
+      "score": 1.0,
+      "tokens": 296,
+      "retry": 0
+    },
+    {
+      "uid": "hot187",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "Mara Santangelo",
+      "score": 1.0,
+      "tokens": 319,
+      "retry": 0
+    },
+    {
+      "uid": "hot182",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Chile",
+      "score": 1.0,
+      "tokens": 439,
+      "retry": 0
+    },
+    {
+      "uid": "hot477",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "10 weeks",
+      "score": 0.5,
+      "tokens": 471,
+      "retry": 0
+    },
+    {
+      "uid": "hot11",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 389,
+      "retry": 0
+    },
+    {
+      "uid": "hot424",
+      "group": "comparison",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "Beyond the Gates of Splendor",
+      "score": 1.0,
+      "tokens": 400,
+      "retry": 0
+    },
+    {
+      "uid": "hot237",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "Hannibal Lecter",
+      "score": 1.0,
+      "tokens": 374,
+      "retry": 0
+    },
+    {
+      "uid": "hot398",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "H. Samuel",
+      "score": 0.0,
+      "tokens": 420,
+      "retry": 0
+    },
+    {
+      "uid": "hot183",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "Institute of Muslim Minority Affairs",
+      "score": 1.0,
+      "tokens": 410,
+      "retry": 0
+    },
+    {
+      "uid": "hot11",
+      "group": "bridge",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 367,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 520,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 766,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "novelist",
+      "score": 0.0,
+      "tokens": 520,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 703,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 715,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 405,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 443,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Battle of Manila",
+      "score": 0.0,
+      "tokens": 756,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Pasek & Paul",
+      "score": 1.0,
+      "tokens": 375,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 473,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 425,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "2014 FIFA World Cup",
+      "score": 0.0,
+      "tokens": 578,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "2014 FIFA World Cup",
+      "score": 0.0,
+      "tokens": 582,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Seven Days Battles",
+      "score": 1.0,
+      "tokens": 689,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 261,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "writing",
+      "score": 0.0,
+      "tokens": 486,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Seven Days Battles",
+      "score": 1.0,
+      "tokens": 661,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "2014 FIFA World Cup",
+      "score": 0.0,
+      "tokens": 566,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 486,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 420,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 420,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 455,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 402,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 788,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 400,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 344,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "1963 to 1991",
+      "score": 1.0,
+      "tokens": 434,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 431,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 415,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 390,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "South Africa",
+      "score": 0.0,
+      "tokens": 657,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "1963-1991",
+      "score": 0.0,
+      "tokens": 467,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 465,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 443,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 459,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 415,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 421,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 258,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "10",
+      "score": 0.0,
+      "tokens": 594,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 782,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 405,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 508,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "1974",
+      "score": 0.0,
+      "tokens": 526,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "10",
+      "score": 0.0,
+      "tokens": 689,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "10",
+      "score": 0.0,
+      "tokens": 610,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "1963 to 1991",
+      "score": 1.0,
+      "tokens": 456,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 502,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 532,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 725,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 400,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 354,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "1963-1991",
+      "score": 0.0,
+      "tokens": 455,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Pasek & Paul",
+      "score": 1.0,
+      "tokens": 369,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 378,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 409,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Benj Pasek and Justin Paul",
+      "score": 0.5714285714285715,
+      "tokens": 387,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 432,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Early medieval England",
+      "score": 0.0,
+      "tokens": 500,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 387,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 398,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 363,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Novelist and short story writer",
+      "score": 0.0,
+      "tokens": 586,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Pasek & Paul",
+      "score": 1.0,
+      "tokens": 365,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 725,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 737,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 554,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 411,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 798,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 861,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 419,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 493,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 366,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "novelist",
+      "score": 0.0,
+      "tokens": 495,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "1963-1991",
+      "score": 0.0,
+      "tokens": 449,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "10",
+      "score": 0.0,
+      "tokens": 603,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "15",
+      "score": 0.0,
+      "tokens": 616,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Pasek & Paul",
+      "score": 1.0,
+      "tokens": 375,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "33,484",
+      "score": 0.0,
+      "tokens": 616,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "none",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 409,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "33,484",
+      "score": 0.0,
+      "tokens": 582,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Memphis, Tennessee",
+      "score": 0.0,
+      "tokens": 589,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 615,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "2014 FIFA World Cup",
+      "score": 0.0,
+      "tokens": 588,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 449,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 504,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 431,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "novelist",
+      "score": 0.0,
+      "tokens": 498,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "1963-1991",
+      "score": 0.0,
+      "tokens": 445,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 427,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 370,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Benj Pasek and Justin Paul",
+      "score": 0.5714285714285715,
+      "tokens": 353,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "10",
+      "score": 0.0,
+      "tokens": 616,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 542,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "novelist",
+      "score": 0.0,
+      "tokens": 508,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "novelist",
+      "score": 0.0,
+      "tokens": 508,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Pasek & Paul",
+      "score": 1.0,
+      "tokens": 448,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 376,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Seven Days Battles",
+      "score": 1.0,
+      "tokens": 670,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 423,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 465,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "33,484",
+      "score": 0.0,
+      "tokens": 604,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 249,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 427,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 410,
+      "retry": 0
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "novelist",
+      "score": 0.0,
+      "tokens": 504,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 775,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "The Battle of Manila",
+      "score": 0.0,
+      "tokens": 684,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 267,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 520,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 498,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 719,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 403,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 271,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Seven Days Battles",
+      "score": 1.0,
+      "tokens": 673,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "33,484",
+      "score": 0.0,
+      "tokens": 677,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 581,
+      "retry": 0
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "1963 to 1991",
+      "score": 1.0,
+      "tokens": 443,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 389,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 414,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "33,484",
+      "score": 0.0,
+      "tokens": 604,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Seven Days Battles",
+      "score": 1.0,
+      "tokens": 683,
+      "retry": 0
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 712,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 477,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 508,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Early medieval England",
+      "score": 0.0,
+      "tokens": 439,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 411,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 412,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "none",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 393,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "33,484",
+      "score": 0.0,
+      "tokens": 598,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 538,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "2014 FIFA World Cup",
+      "score": 0.0,
+      "tokens": 575,
+      "retry": 0
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Seven Days Battles",
+      "score": 1.0,
+      "tokens": 695,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Early medieval England",
+      "score": 0.0,
+      "tokens": 427,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "2014 FIFA World Cup",
+      "score": 0.0,
+      "tokens": 588,
+      "retry": 0
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 418,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 800,
+      "retry": 0
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 394,
+      "retry": 0
+    },
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Planet Terror",
+      "score": 1.0,
+      "tokens": 495,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 283,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 536,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 778,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "B",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 542,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 415,
+      "retry": 0
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "2014 FIFA World Cup",
+      "score": 0.0,
+      "tokens": 600,
+      "retry": 0
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 407,
+      "retry": 0
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 488,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 484,
+      "retry": 0
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 271,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 388,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "10",
+      "score": 0.0,
+      "tokens": 606,
+      "retry": 0
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 529,
+      "retry": 0
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 376,
+      "retry": 0
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 788,
+      "retry": 0
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "yes",
+      "score": 0.0,
+      "tokens": 412,
+      "retry": 0
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Pasek & Paul",
+      "score": 1.0,
+      "tokens": 362,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 398,
+      "retry": 0
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 452,
+      "retry": 0
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "15",
+      "score": 0.0,
+      "tokens": 628,
+      "retry": 0
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "33,484",
+      "score": 0.0,
+      "tokens": 594,
+      "retry": 0
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "A",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 401,
+      "retry": 0
+    }
+  ],
+  "order": [
+    "hot476",
+    "hot110",
+    "hot90",
+    "hot194",
+    "hot186",
+    "hot31",
+    "hot11",
+    "hot187",
+    "hot182",
+    "hot424",
+    "hot413",
+    "hot430",
+    "hot183",
+    "hot416",
+    "hot398",
+    "hot8",
+    "hot477",
+    "hot240",
+    "hot3",
+    "hot291",
+    "hot433",
+    "hot267",
+    "hot237",
+    "hot45"
+  ],
+  "refine": [
+    {
+      "uid": "dev448",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Grindhouse",
+      "score": 0.0,
+      "tokens": 537,
+      "retry": 0,
+      "feedback_cost": 506,
+      "draft_tokens": 486
+    },
+    {
+      "uid": "dev357",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "J. G. Farrell",
+      "score": 0.5,
+      "tokens": 490,
+      "retry": 0,
+      "feedback_cost": 457,
+      "draft_tokens": 409
+    },
+    {
+      "uid": "dev218",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Erinsborough",
+      "score": 1.0,
+      "tokens": 436,
+      "retry": 0,
+      "feedback_cost": 405,
+      "draft_tokens": 393
+    },
+    {
+      "uid": "dev472",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "writers",
+      "score": 0.0,
+      "tokens": 526,
+      "retry": 0,
+      "feedback_cost": 497,
+      "draft_tokens": 486
+    },
+    {
+      "uid": "dev56",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Drifting",
+      "score": 1.0,
+      "tokens": 570,
+      "retry": 0,
+      "feedback_cost": 540,
+      "draft_tokens": 520
+    },
+    {
+      "uid": "dev200",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Crackle",
+      "score": 1.0,
+      "tokens": 401,
+      "retry": 0,
+      "feedback_cost": 371,
+      "draft_tokens": 354
+    },
+    {
+      "uid": "dev77",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Ais native population",
+      "score": 0.0,
+      "tokens": 432,
+      "retry": 0,
+      "feedback_cost": 400,
+      "draft_tokens": 389
+    },
+    {
+      "uid": "dev46",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Phil Spector",
+      "score": 1.0,
+      "tokens": 837,
+      "retry": 0,
+      "feedback_cost": 806,
+      "draft_tokens": 766
+    },
+    {
+      "uid": "dev177",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Early medieval England",
+      "score": 0.0,
+      "tokens": 477,
+      "retry": 0,
+      "feedback_cost": 446,
+      "draft_tokens": 403
+    },
+    {
+      "uid": "dev398",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Massive Entertainment",
+      "score": 1.0,
+      "tokens": 489,
+      "retry": 0,
+      "feedback_cost": 459,
+      "draft_tokens": 443
+    },
+    {
+      "uid": "dev14",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "1986 to 2013",
+      "score": 0.8571428571428571,
+      "tokens": 324,
+      "retry": 0,
+      "feedback_cost": 289,
+      "draft_tokens": 249
+    },
+    {
+      "uid": "dev57",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Keith Bostic",
+      "score": 1.0,
+      "tokens": 418,
+      "retry": 0,
+      "feedback_cost": 386,
+      "draft_tokens": 378
+    },
+    {
+      "uid": "dev172",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Memphis, Tennessee",
+      "score": 0.0,
+      "tokens": 648,
+      "retry": 0,
+      "feedback_cost": 617,
+      "draft_tokens": 582
+    },
+    {
+      "uid": "dev156",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Seven Days Battles",
+      "score": 1.0,
+      "tokens": 729,
+      "retry": 0,
+      "feedback_cost": 698,
+      "draft_tokens": 661
+    },
+    {
+      "uid": "dev422",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Unknown",
+      "score": 0.0,
+      "tokens": 661,
+      "retry": 0,
+      "feedback_cost": 632,
+      "draft_tokens": 594
+    },
+    {
+      "uid": "dev8",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Annie Morton",
+      "score": 0.0,
+      "tokens": 431,
+      "retry": 0,
+      "feedback_cost": 401,
+      "draft_tokens": 398
+    },
+    {
+      "uid": "dev173",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Pasek & Paul",
+      "score": 1.0,
+      "tokens": 412,
+      "retry": 0,
+      "feedback_cost": 379,
+      "draft_tokens": 353
+    },
+    {
+      "uid": "dev155",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Brazil",
+      "score": 1.0,
+      "tokens": 611,
+      "retry": 0,
+      "feedback_cost": 582,
+      "draft_tokens": 566
+    },
+    {
+      "uid": "dev404",
+      "group": "bridge",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "1963 to 1991",
+      "score": 1.0,
+      "tokens": 504,
+      "retry": 0,
+      "feedback_cost": 469,
+      "draft_tokens": 434
+    },
+    {
+      "uid": "dev343",
+      "group": "comparison",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "Battle of Belleau Wood",
+      "score": 1.0,
+      "tokens": 748,
+      "retry": 0,
+      "feedback_cost": 715,
+      "draft_tokens": 703
+    }
+  ],
+  "outcomes": {
+    "hot440": "Yarmouth, Maine",
+    "hot437": "American",
+    "hot227": "playwright",
+    "hot223": "La Plaza Mall",
+    "hot55": "England",
+    "hot62": "Boston College",
+    "hot476": "22 June 1944",
+    "hot110": "Bob Barker",
+    "hot90": "Gillette Stadium",
+    "hot194": "Meadowbank Gold Mine",
+    "hot186": "Graham Hess",
+    "hot31": "Aleksander Ford",
+    "hot11": "Walter Darwin Coy",
+    "hot187": "Mara Santangelo",
+    "hot182": "Chile",
+    "hot424": "Beyond the Gates of Splendor",
+    "hot413": "tennis",
+    "hot430": "former tennis player",
+    "hot183": "Institute of Muslim Minority Affairs",
+    "hot416": "New Orleans Saints",
+    "hot398": "Zale Corporation",
+    "hot8": "2006",
+    "hot477": "ten weeks",
+    "hot240": "Mark L. Lester",
+    "hot3": "American",
+    "hot291": "Amelia Earhart",
+    "hot433": "American Pie",
+    "hot267": "Australia",
+    "hot237": "Hannibal Lecter",
+    "hot45": "Sir Francis Nethersole",
+    "dev448": "Planet Terror",
+    "dev357": "Farrell",
+    "dev218": "Erinsborough",
+    "dev472": "author",
+    "dev56": "Drifting",
+    "dev200": "Crackle",
+    "dev77": "Apalachees",
+    "dev46": "Phil Spector",
+    "dev177": "between the 8th and 16th centuries",
+    "dev398": "Massive Entertainment",
+    "dev14": "from 1986 to 2013",
+    "dev57": "Keith Bostic",
+    "dev172": "48,982",
+    "dev156": "The Seven Days Battles",
+    "dev422": "fifteen",
+    "dev8": "Terry Richardson",
+    "dev173": "Pasek & Paul",
+    "dev155": "Brazil",
+    "dev404": "1963 to 1991",
+    "dev343": "The Battle of Belleau Wood"
+  },
+  "groups": {
+    "hot440": "bridge",
+    "hot437": "comparison",
+    "hot227": "bridge",
+    "hot223": "comparison",
+    "hot55": "bridge",
+    "hot62": "comparison",
+    "hot476": "bridge",
+    "hot110": "comparison",
+    "hot90": "bridge",
+    "hot194": "comparison",
+    "hot186": "bridge",
+    "hot31": "comparison",
+    "hot11": "bridge",
+    "hot187": "comparison",
+    "hot182": "bridge",
+    "hot424": "comparison",
+    "hot413": "bridge",
+    "hot430": "comparison",
+    "hot183": "bridge",
+    "hot416": "comparison",
+    "hot398": "bridge",
+    "hot8": "comparison",
+    "hot477": "bridge",
+    "hot240": "comparison",
+    "hot3": "bridge",
+    "hot291": "comparison",
+    "hot433": "bridge",
+    "hot267": "comparison",
+    "hot237": "bridge",
+    "hot45": "comparison",
+    "dev448": "bridge",
+    "dev357": "comparison",
+    "dev218": "bridge",
+    "dev472": "comparison",
+    "dev56": "bridge",
+    "dev200": "comparison",
+    "dev77": "bridge",
+    "dev46": "comparison",
+    "dev177": "bridge",
+    "dev398": "comparison",
+    "dev14": "bridge",
+    "dev57": "comparison",
+    "dev172": "bridge",
+    "dev156": "comparison",
+    "dev422": "bridge",
+    "dev8": "comparison",
+    "dev173": "bridge",
+    "dev155": "comparison",
+    "dev404": "bridge",
+    "dev343": "comparison"
+  }
+}

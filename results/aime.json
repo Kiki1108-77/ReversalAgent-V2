@@ -1,0 +1,3175 @@
+{
+  "dataset": "aime",
+  "seeds": [
+    {
+      "uid": "AIME2023II-15",
+      "group": "count",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "0",
+      "score": 0,
+      "tokens": 479,
+      "retry": 1,
+      "reflection": "A reusable method for similar problems is to use modular arithmetic and the Chinese Remainder Theorem to find the least common multiple that satisfies the given congruences. A pitfall is failing to consider the possibility of multiple solut",
+      "rule": "Account for multiple solutions and apply modular arithmetic properties correctly.",
+      "write_tokens": 280,
+      "status": "accepted",
+      "active": [
+        "AIME2023II-15"
+      ],
+      "reflection_tokens": 176
+    },
+    {
+      "uid": "AIME2022II-11",
+      "group": "other",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": null,
+      "score": 0,
+      "tokens": 746,
+      "retry": 1,
+      "reflection": "Reusable method: Use the properties of angle bisectors and the midpoint of a segment to relate the sides of the quadrilateral. Pitfall: Overlooking the fact that the intersection of the angle bisectors is the incenter, which is the point eq",
+      "rule": "Utilize the incenter's equidistance property.",
+      "write_tokens": 299,
+      "status": "accepted",
+      "active": [
+        "AIME2022II-11",
+        "AIME2023II-15"
+      ],
+      "reflection_tokens": 187
+    },
+    {
+      "uid": "AIME2008I-12",
+      "group": "count",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": null,
+      "score": 0,
+      "tokens": 950,
+      "retry": 1,
+      "reflection": "Reusable method or pitfall: Always consider the minimum distance required between cars and the time it takes for a car to travel that distance to find the maximum number of cars that can pass in a given time. Explanation: In this problem, t",
+      "rule": "Calculate the time for cars to travel one car length at various speeds.",
+      "write_tokens": 594,
+      "status": "accepted",
+      "active": [
+        "AIME2008I-12",
+        "AIME2022II-11",
+        "AIME2023II-15"
+      ],
+      "reflection_tokens": 379
+    },
+    {
+      "uid": "AIME2006I-03",
+      "group": "other",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "2999",
+      "score": 0,
+      "tokens": 475,
+      "retry": 1,
+      "reflection": "Pitfall: Overlooking the possibility of a leading zero in the original number.",
+      "rule": "Check for leading zero.",
+      "write_tokens": 162,
+      "status": "accepted",
+      "active": [
+        "AIME2006I-03",
+        "AIME2008I-12",
+        "AIME2022II-11",
+        "AIME2023II-15"
+      ],
+      "reflection_tokens": 102
+    },
+    {
+      "uid": "AIME1992-06",
+      "group": "count",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "901",
+      "score": 0,
+      "tokens": 496,
+      "retry": 1,
+      "reflection": "Pitfall: Overestimating the number of pairs by not considering the carry-over effect.",
+      "rule": "Account for carry-over effects.",
+      "write_tokens": 171,
+      "status": "accepted",
+      "active": [
+        "AIME1992-06",
+        "AIME2006I-03",
+        "AIME2008I-12",
+        "AIME2022II-11"
+      ],
+      "reflection_tokens": 108
+    },
+    {
+      "uid": "AIME1988-12",
+      "group": "other",
+      "stage": "seed",
+      "arm": "seed",
+      "pred": "321",
+      "score": 0,
+      "tokens": 602,
+      "retry": 1,
+      "reflection": "A reusable method for similar problems is to use the triangle inequality and the properties of similar triangles to relate the lengths of the segments. A pitfall is to assume that the segments are directly proportional without considering t",
+      "rule": "Analyze the geometry.",
+      "write_tokens": 286,
+      "status": "filtered",
+      "active": [
+        "AIME1992-06",
+        "AIME2006I-03",
+        "AIME2008I-12",
+        "AIME2022II-11"
+      ],
+      "reflection_tokens": 195
+    }
+  ],
+  "book": [
+    {
+      "id": "AIME1992-06",
+      "rule": "Account for carry-over effects.",
+      "group": "count",
+      "value": -0.5,
+      "seen": 1
+    },
+    {
+      "id": "AIME2006I-03",
+      "rule": "Check for leading zero.",
+      "group": "other",
+      "value": -1.0,
+      "seen": 2
+    },
+    {
+      "id": "AIME2008I-12",
+      "rule": "Calculate the time for cars to travel one car length at various speeds.",
+      "group": "count",
+      "value": -1.5,
+      "seen": 3
+    },
+    {
+      "id": "AIME2022II-11",
+      "rule": "Utilize the incenter's equidistance property.",
+      "group": "other",
+      "value": -2.0,
+      "seen": 4
+    }
+  ],
+  "pair": [
+    {
+      "group": "count",
+      "origin": "AIME1992-06",
+      "rule": "When solving count questions, always apply modular arithmetic and the Chinese Remainder Theorem, considering the minimum distance and time constraints, and account for carry-over effects to avoid overestimation.",
+      "synthesized": true,
+      "tokens": 204
+    },
+    {
+      "group": "other",
+      "origin": "AIME2006I-03",
+      "rule": "When solving geometric or mathematical problems involving quadrilaterals, triangles, or numerical sequences, apply the relevant properties (e.g., angle bisectors, triangle inequality) and consider potential pitfalls (e.g., incenter, leading",
+      "synthesized": true,
+      "tokens": 227
+    }
+  ],
+  "policy": {
+    "groups": {
+      "count": {
+        "n": 12,
+        "means": {
+          "none": 0,
+          "A": 0,
+          "B": 0,
+          "AB": 0
+        },
+        "effect": 0,
+        "ci": [
+          0,
+          0
+        ],
+        "advantage": 0,
+        "margin_ci": [
+          0,
+          0
+        ]
+      },
+      "other": {
+        "n": 12,
+        "means": {
+          "none": 0,
+          "A": 0,
+          "B": 0,
+          "AB": 0
+        },
+        "effect": 0,
+        "ci": [
+          0,
+          0
+        ],
+        "advantage": 0,
+        "margin_ci": [
+          0,
+          0
+        ]
+      }
+    },
+    "interaction": false,
+    "switch": false,
+    "policies": {
+      "context": {
+        "count": "none",
+        "other": "none"
+      },
+      "global": {
+        "count": "none",
+        "other": "none"
+      },
+      "interaction": {
+        "count": "none",
+        "other": "none"
+      },
+      "switch": {
+        "count": "none",
+        "other": "none"
+      },
+      "dual": {
+        "count": "none",
+        "other": "none"
+      },
+      "V2": {
+        "count": "none",
+        "other": "none"
+      }
+    }
+  },
+  "records": [
+    {
+      "uid": "AIME2002II-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": null,
+      "score": 0,
+      "tokens": 846,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023II-01",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "330",
+      "score": 0,
+      "tokens": 481,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "18",
+      "score": 0,
+      "tokens": 671,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1991-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "100",
+      "score": 0,
+      "tokens": 693,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "624",
+      "score": 0,
+      "tokens": 776,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "27",
+      "score": 0,
+      "tokens": 775,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "999",
+      "score": 0,
+      "tokens": 705,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "499",
+      "score": 0,
+      "tokens": 648,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "504",
+      "score": 0,
+      "tokens": 574,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "524",
+      "score": 0,
+      "tokens": 702,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-11",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "5",
+      "score": 0,
+      "tokens": 645,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-05",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "324",
+      "score": 0,
+      "tokens": 586,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "7",
+      "score": 0,
+      "tokens": 697,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-11",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "724",
+      "score": 0,
+      "tokens": 556,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "18",
+      "score": 0,
+      "tokens": 581,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1991-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "100",
+      "score": 0,
+      "tokens": 603,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1995-06",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 648,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "24",
+      "score": 0,
+      "tokens": 721,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-05",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "424",
+      "score": 0,
+      "tokens": 512,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1995-06",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "528",
+      "score": 0,
+      "tokens": 490,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 682,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-10",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "824",
+      "score": 0,
+      "tokens": 774,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "524",
+      "score": 0,
+      "tokens": 436,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "423",
+      "score": 0,
+      "tokens": 796,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1983-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "3",
+      "score": 0,
+      "tokens": 519,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-01",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "999",
+      "score": 0,
+      "tokens": 707,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2019II-13",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "18",
+      "score": 0,
+      "tokens": 851,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1983-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "6",
+      "score": 0,
+      "tokens": 503,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-13",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "648",
+      "score": 0,
+      "tokens": 854,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "736",
+      "score": 0,
+      "tokens": 526,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-08",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": null,
+      "score": 0,
+      "tokens": 832,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "0",
+      "score": 0,
+      "tokens": 723,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "7",
+      "score": 0,
+      "tokens": 607,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1983-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "5",
+      "score": 0,
+      "tokens": 593,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1991-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "85",
+      "score": 0,
+      "tokens": 677,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 896,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-05",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "524",
+      "score": 0,
+      "tokens": 676,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "7",
+      "score": 0,
+      "tokens": 771,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "432",
+      "score": 0,
+      "tokens": 738,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "799",
+      "score": 0,
+      "tokens": 600,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-01",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "999",
+      "score": 0,
+      "tokens": 797,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "500",
+      "score": 0,
+      "tokens": 739,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1991-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "100",
+      "score": 0,
+      "tokens": 767,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "64",
+      "score": 0,
+      "tokens": 509,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "240",
+      "score": 0,
+      "tokens": 679,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-05",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "424",
+      "score": 0,
+      "tokens": 602,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026II-12",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "999",
+      "score": 0,
+      "tokens": 631,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-08",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "524",
+      "score": 0,
+      "tokens": 436,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "324",
+      "score": 0,
+      "tokens": 612,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-10",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 916,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-10",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "856",
+      "score": 0,
+      "tokens": 610,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "640",
+      "score": 0,
+      "tokens": 754,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "324",
+      "score": 0,
+      "tokens": 812,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2019II-13",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "16",
+      "score": 0,
+      "tokens": 1015,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 822,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 756,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-08",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 742,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2019II-13",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "16",
+      "score": 0,
+      "tokens": 925,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-13",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 996,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "45",
+      "score": 0,
+      "tokens": 655,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-01",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "24",
+      "score": 0,
+      "tokens": 633,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "499",
+      "score": 0,
+      "tokens": 866,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "624",
+      "score": 0,
+      "tokens": 738,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "500",
+      "score": 0,
+      "tokens": 813,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023II-01",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "330",
+      "score": 0,
+      "tokens": 645,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1983-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 662,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 742,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "324",
+      "score": 0,
+      "tokens": 686,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-10",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "824",
+      "score": 0,
+      "tokens": 700,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-01",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "9",
+      "score": 0,
+      "tokens": 723,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 726,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "24",
+      "score": 0,
+      "tokens": 745,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-08",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "833",
+      "score": 0,
+      "tokens": 526,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "424",
+      "score": 0,
+      "tokens": 722,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "28",
+      "score": 0,
+      "tokens": 737,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 652,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "624",
+      "score": 0,
+      "tokens": 648,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1995-06",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "531",
+      "score": 0,
+      "tokens": 580,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "5",
+      "score": 0,
+      "tokens": 681,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2019II-13",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "16",
+      "score": 0,
+      "tokens": 941,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1995-06",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "5248",
+      "score": 0,
+      "tokens": 507,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023II-01",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "330",
+      "score": 0,
+      "tokens": 571,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2022II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "4",
+      "score": 0,
+      "tokens": 811,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-11",
+      "group": "other",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "321",
+      "score": 0,
+      "tokens": 630,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "999",
+      "score": 0,
+      "tokens": 647,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005II-02",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "84",
+      "score": 0,
+      "tokens": 663,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-11",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "424",
+      "score": 0,
+      "tokens": 720,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1984-05",
+      "group": "other",
+      "stage": "learn",
+      "arm": "AB",
+      "pred": "64",
+      "score": 0,
+      "tokens": 583,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "523",
+      "score": 0,
+      "tokens": 702,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-09",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "499",
+      "score": 0,
+      "tokens": 792,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-13",
+      "group": "count",
+      "stage": "learn",
+      "arm": "B",
+      "pred": "648",
+      "score": 0,
+      "tokens": 780,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2002II-02",
+      "group": "other",
+      "stage": "learn",
+      "arm": "B",
+      "pred": null,
+      "score": 0,
+      "tokens": 772,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023II-01",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "330",
+      "score": 0,
+      "tokens": 555,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2021I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "A",
+      "pred": "524",
+      "score": 0,
+      "tokens": 722,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2005I-12",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "500",
+      "score": 0,
+      "tokens": 649,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-13",
+      "group": "count",
+      "stage": "learn",
+      "arm": "none",
+      "pred": "648",
+      "score": 0,
+      "tokens": 690,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "624",
+      "score": 0,
+      "tokens": 746,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 696,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": null,
+      "score": 0,
+      "tokens": 928,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 832,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 906,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "324",
+      "score": 0,
+      "tokens": 562,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "18",
+      "score": 0,
+      "tokens": 617,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "432",
+      "score": 0,
+      "tokens": 1146,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "50",
+      "score": 0,
+      "tokens": 561,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "6",
+      "score": 0,
+      "tokens": 859,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "256",
+      "score": 0,
+      "tokens": 559,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": "100",
+      "score": 0,
+      "tokens": 619,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "1000",
+      "score": 0,
+      "tokens": 580,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "4",
+      "score": 0,
+      "tokens": 731,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 1270,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": null,
+      "score": 0,
+      "tokens": 764,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": "4",
+      "score": 0,
+      "tokens": 697,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": "424",
+      "score": 0,
+      "tokens": 546,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "0",
+      "score": 0,
+      "tokens": 565,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "524",
+      "score": 0,
+      "tokens": 766,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "324",
+      "score": 0,
+      "tokens": 748,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": "999",
+      "score": 0,
+      "tokens": 669,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "324",
+      "score": 0,
+      "tokens": 668,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "1000",
+      "score": 0,
+      "tokens": 554,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "6",
+      "score": 0,
+      "tokens": 483,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "0",
+      "score": 0,
+      "tokens": 1411,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "680",
+      "score": 0,
+      "tokens": 522,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": null,
+      "score": 0,
+      "tokens": 758,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": "256",
+      "score": 0,
+      "tokens": 561,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": "6",
+      "score": 0,
+      "tokens": 485,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "424",
+      "score": 0,
+      "tokens": 994,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "670",
+      "score": 0,
+      "tokens": 686,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "524",
+      "score": 0,
+      "tokens": 668,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": "999",
+      "score": 0,
+      "tokens": 595,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "999",
+      "score": 0,
+      "tokens": 679,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "7",
+      "score": 0,
+      "tokens": 673,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 760,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "0",
+      "score": 0,
+      "tokens": 1047,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "856",
+      "score": 0,
+      "tokens": 524,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "64800",
+      "score": 0,
+      "tokens": 557,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": "624",
+      "score": 0,
+      "tokens": 658,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": null,
+      "score": 0,
+      "tokens": 870,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "323",
+      "score": 0,
+      "tokens": 970,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "856",
+      "score": 0,
+      "tokens": 972,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "856",
+      "score": 0,
+      "tokens": 608,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "670",
+      "score": 0,
+      "tokens": 612,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "0",
+      "score": 0,
+      "tokens": 657,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 1052,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": null,
+      "score": 0,
+      "tokens": 922,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "6",
+      "score": 0,
+      "tokens": 501,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": "8",
+      "score": 0,
+      "tokens": 763,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "399",
+      "score": 0,
+      "tokens": 594,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "71",
+      "score": 0,
+      "tokens": 573,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": "6",
+      "score": 0,
+      "tokens": 411,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "1",
+      "score": 0,
+      "tokens": 675,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "70",
+      "score": 0,
+      "tokens": 653,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "424",
+      "score": 0,
+      "tokens": 840,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "256",
+      "score": 0,
+      "tokens": 935,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "6",
+      "score": 0,
+      "tokens": 495,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": "424",
+      "score": 0,
+      "tokens": 676,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "8",
+      "score": 0,
+      "tokens": 847,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "419",
+      "score": 0,
+      "tokens": 980,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": "80",
+      "score": 0,
+      "tokens": 563,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": null,
+      "score": 0,
+      "tokens": 904,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": null,
+      "score": 0,
+      "tokens": 996,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "32400",
+      "score": 0,
+      "tokens": 911,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": null,
+      "score": 0,
+      "tokens": 774,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": null,
+      "score": 0,
+      "tokens": 1280,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "64800",
+      "score": 0,
+      "tokens": 913,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "1000",
+      "score": 0,
+      "tokens": 580,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "24",
+      "score": 0,
+      "tokens": 1123,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": "7",
+      "score": 0,
+      "tokens": 837,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "424",
+      "score": 0,
+      "tokens": 616,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "499",
+      "score": 0,
+      "tokens": 614,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "624",
+      "score": 0,
+      "tokens": 608,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "856",
+      "score": 0,
+      "tokens": 614,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "70",
+      "score": 0,
+      "tokens": 579,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "6",
+      "score": 0,
+      "tokens": 617,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "none",
+      "pred": "0",
+      "score": 0,
+      "tokens": 453,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "8",
+      "score": 0,
+      "tokens": 453,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "7",
+      "score": 0,
+      "tokens": 537,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "36",
+      "score": 0,
+      "tokens": 1193,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "625",
+      "score": 0,
+      "tokens": 636,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "17",
+      "score": 0,
+      "tokens": 1211,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "18",
+      "score": 0,
+      "tokens": 901,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "0",
+      "score": 0,
+      "tokens": 543,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 838,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": "680",
+      "score": 0,
+      "tokens": 596,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "9",
+      "score": 0,
+      "tokens": 747,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "13",
+      "score": 0,
+      "tokens": 855,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "106",
+      "score": 0,
+      "tokens": 489,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "856",
+      "score": 0,
+      "tokens": 596,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "5288",
+      "score": 0,
+      "tokens": 819,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "432",
+      "score": 0,
+      "tokens": 604,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "432",
+      "score": 0,
+      "tokens": 622,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "70",
+      "score": 0,
+      "tokens": 937,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "13",
+      "score": 0,
+      "tokens": 853,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "6",
+      "score": 0,
+      "tokens": 781,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "324",
+      "score": 0,
+      "tokens": 634,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "524",
+      "score": 0,
+      "tokens": 686,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "5",
+      "score": 0,
+      "tokens": 543,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "0",
+      "score": 0,
+      "tokens": 963,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "624",
+      "score": 0,
+      "tokens": 546,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": "624",
+      "score": 0,
+      "tokens": 750,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "432",
+      "score": 0,
+      "tokens": 566,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "1000",
+      "score": 0,
+      "tokens": 548,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "5",
+      "score": 0,
+      "tokens": 769,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "0",
+      "score": 0,
+      "tokens": 1055,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "0",
+      "score": 0,
+      "tokens": 729,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": "0",
+      "score": 0,
+      "tokens": 639,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": null,
+      "score": 0,
+      "tokens": 866,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "252",
+      "score": 0,
+      "tokens": 488,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "0",
+      "score": 0,
+      "tokens": 1053,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": "432",
+      "score": 0,
+      "tokens": 772,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "5",
+      "score": 0,
+      "tokens": 901,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "0",
+      "score": 0,
+      "tokens": 1013,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "670",
+      "score": 0,
+      "tokens": 606,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "624",
+      "score": 0,
+      "tokens": 470,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "880",
+      "score": 0,
+      "tokens": 710,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "6",
+      "score": 0,
+      "tokens": 525,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "B",
+      "pred": "70",
+      "score": 0,
+      "tokens": 787,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": null,
+      "score": 0,
+      "tokens": 916,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "523",
+      "score": 0,
+      "tokens": 760,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "0",
+      "score": 0,
+      "tokens": 655,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "256",
+      "score": 0,
+      "tokens": 651,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "336",
+      "score": 0,
+      "tokens": 560,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "6",
+      "score": 0,
+      "tokens": 575,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "none",
+      "pred": "424",
+      "score": 0,
+      "tokens": 584,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "6",
+      "score": 0,
+      "tokens": 491,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "524",
+      "score": 0,
+      "tokens": 1044,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "499",
+      "score": 0,
+      "tokens": 630,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "70",
+      "score": 0,
+      "tokens": 861,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "256",
+      "score": 0,
+      "tokens": 577,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": null,
+      "score": 0,
+      "tokens": 850,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "6",
+      "score": 0,
+      "tokens": 537,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "64800",
+      "score": 0,
+      "tokens": 629,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "6",
+      "score": 0,
+      "tokens": 503,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "0",
+      "score": 0,
+      "tokens": 649,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "0",
+      "score": 0,
+      "tokens": 1127,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "Retrieve",
+      "pred": "324",
+      "score": 0,
+      "tokens": 830,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 770,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "B",
+      "pred": "324",
+      "score": 0,
+      "tokens": 836,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "7",
+      "score": 0,
+      "tokens": 655,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "25",
+      "score": 0,
+      "tokens": 709,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "424",
+      "score": 0,
+      "tokens": 760,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "6",
+      "score": 0,
+      "tokens": 1031,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "Naive",
+      "pred": "0",
+      "score": 0,
+      "tokens": 917,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "0",
+      "score": 0,
+      "tokens": 1035,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "14",
+      "score": 0,
+      "tokens": 927,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": "528",
+      "score": 0,
+      "tokens": 598,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "0",
+      "score": 0,
+      "tokens": 829,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": "13",
+      "score": 0,
+      "tokens": 835,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "ACE",
+      "pred": null,
+      "score": 0,
+      "tokens": 768,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "256",
+      "score": 0,
+      "tokens": 571,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "106",
+      "score": 0,
+      "tokens": 573,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "576",
+      "score": 0,
+      "tokens": 554,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Recent",
+      "pred": "624",
+      "score": 0,
+      "tokens": 680,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "AB",
+      "pred": "856",
+      "score": 0,
+      "tokens": 688,
+      "retry": 1
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": "624",
+      "score": 0,
+      "tokens": 528,
+      "retry": 1
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "A",
+      "pred": null,
+      "score": 0,
+      "tokens": 776,
+      "retry": 1
+    }
+  ],
+  "order": [
+    "AIME2026I-08",
+    "AIME2026I-01",
+    "AIME1995-06",
+    "AIME1991-12",
+    "AIME2005II-02",
+    "AIME2002II-11",
+    "AIME1986-13",
+    "AIME1984-05",
+    "AIME2005I-09",
+    "AIME2002II-02",
+    "AIME2022II-02",
+    "AIME2021I-02",
+    "AIME2005I-12",
+    "AIME2002II-05",
+    "AIME2021I-12",
+    "AIME2019II-13",
+    "AIME2026I-09",
+    "AIME2026I-05",
+    "AIME1984-10",
+    "AIME1983-05",
+    "AIME2026II-05",
+    "AIME2026II-12",
+    "AIME2023II-01",
+    "AIME2022I-05"
+  ],
+  "refine": [
+    {
+      "uid": "AIME2009II-01",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "0",
+      "score": 0,
+      "tokens": 819,
+      "retry": 1,
+      "feedback_cost": 258,
+      "draft_tokens": 565
+    },
+    {
+      "uid": "AIME2007I-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "0",
+      "score": 0,
+      "tokens": 561,
+      "retry": 1,
+      "feedback_cost": 129,
+      "draft_tokens": 453
+    },
+    {
+      "uid": "AIME2014II-06",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "424",
+      "score": 0,
+      "tokens": 934,
+      "retry": 1,
+      "feedback_cost": 370,
+      "draft_tokens": 584
+    },
+    {
+      "uid": "AIME2012I-02",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "243",
+      "score": 0,
+      "tokens": 750,
+      "retry": 1,
+      "feedback_cost": 223,
+      "draft_tokens": 764
+    },
+    {
+      "uid": "AIME2026I-15",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "312",
+      "score": 0,
+      "tokens": 972,
+      "retry": 1,
+      "feedback_cost": 334,
+      "draft_tokens": 746
+    },
+    {
+      "uid": "AIME2026I-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "17",
+      "score": 0,
+      "tokens": 1111,
+      "retry": 1,
+      "feedback_cost": 487,
+      "draft_tokens": 763
+    },
+    {
+      "uid": "AIME2012I-05",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "624",
+      "score": 0,
+      "tokens": 736,
+      "retry": 1,
+      "feedback_cost": 216,
+      "draft_tokens": 470
+    },
+    {
+      "uid": "AIME2009II-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "625",
+      "score": 0,
+      "tokens": 764,
+      "retry": 1,
+      "feedback_cost": 256,
+      "draft_tokens": 696
+    },
+    {
+      "uid": "AIME2024I-11",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "252",
+      "score": 0,
+      "tokens": 770,
+      "retry": 1,
+      "feedback_cost": 290,
+      "draft_tokens": 488
+    },
+    {
+      "uid": "AIME2023I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "532",
+      "score": 0,
+      "tokens": 872,
+      "retry": 1,
+      "feedback_cost": 284,
+      "draft_tokens": 595
+    },
+    {
+      "uid": "AIME1989-14",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "648",
+      "score": 0,
+      "tokens": 1304,
+      "retry": 1,
+      "feedback_cost": 500,
+      "draft_tokens": 963
+    },
+    {
+      "uid": "AIME1986-08",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "15",
+      "score": 0,
+      "tokens": 274,
+      "retry": 0,
+      "feedback_cost": 245,
+      "draft_tokens": 411
+    },
+    {
+      "uid": "AIME1996-07",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "624",
+      "score": 0,
+      "tokens": 716,
+      "retry": 1,
+      "feedback_cost": 206,
+      "draft_tokens": 453
+    },
+    {
+      "uid": "AIME1992-11",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "6",
+      "score": 0,
+      "tokens": 361,
+      "retry": 0,
+      "feedback_cost": 332,
+      "draft_tokens": 697
+    },
+    {
+      "uid": "AIME2007I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "856",
+      "score": 0,
+      "tokens": 802,
+      "retry": 1,
+      "feedback_cost": 270,
+      "draft_tokens": 524
+    },
+    {
+      "uid": "AIME2004II-12",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "424",
+      "score": 0,
+      "tokens": 1000,
+      "retry": 1,
+      "feedback_cost": 358,
+      "draft_tokens": 676
+    },
+    {
+      "uid": "AIME2003I-10",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "234",
+      "score": 0,
+      "tokens": 714,
+      "retry": 1,
+      "feedback_cost": 205,
+      "draft_tokens": 489
+    },
+    {
+      "uid": "AIME2000I-13",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "11",
+      "score": 0,
+      "tokens": 863,
+      "retry": 1,
+      "feedback_cost": 298,
+      "draft_tokens": 546
+    },
+    {
+      "uid": "AIME2016II-02",
+      "group": "count",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "780",
+      "score": 0,
+      "tokens": 850,
+      "retry": 1,
+      "feedback_cost": 367,
+      "draft_tokens": 522
+    },
+    {
+      "uid": "AIME2013II-03",
+      "group": "other",
+      "stage": "test",
+      "arm": "Refine",
+      "pred": "590",
+      "score": 0,
+      "tokens": 924,
+      "retry": 1,
+      "feedback_cost": 404,
+      "draft_tokens": 832
+    }
+  ],
+  "outcomes": {
+    "AIME2023II-15": "363",
+    "AIME2022II-11": "180",
+    "AIME2008I-12": "375",
+    "AIME2006I-03": "725",
+    "AIME1992-06": "156",
+    "AIME1988-12": "441",
+    "AIME2026I-08": "244",
+    "AIME2026I-01": "277",
+    "AIME1995-06": "589",
+    "AIME1991-12": "677",
+    "AIME2005II-02": "79",
+    "AIME2002II-11": "518",
+    "AIME1986-13": "560",
+    "AIME1984-05": "512",
+    "AIME2005I-09": "74",
+    "AIME2002II-02": "294",
+    "AIME2022II-02": "125",
+    "AIME2021I-02": "109",
+    "AIME2005I-12": "25",
+    "AIME2002II-05": "42",
+    "AIME2021I-12": "19",
+    "AIME2019II-13": "504",
+    "AIME2026I-09": "29",
+    "AIME2026I-05": "65",
+    "AIME1984-10": "119",
+    "AIME1983-05": "4",
+    "AIME2026II-05": "190",
+    "AIME2026II-12": "223",
+    "AIME2023II-01": "220",
+    "AIME2022I-05": "550",
+    "AIME2009II-01": "114",
+    "AIME2007I-03": "15",
+    "AIME2014II-06": "167",
+    "AIME2012I-02": "195",
+    "AIME2026I-15": "83",
+    "AIME2026I-12": "161",
+    "AIME2012I-05": "330",
+    "AIME2009II-11": "125",
+    "AIME2024I-11": "371",
+    "AIME2023I-13": "125",
+    "AIME1989-14": "490",
+    "AIME1986-08": "141",
+    "AIME1996-07": "300",
+    "AIME1992-11": "945",
+    "AIME2007I-10": "860",
+    "AIME2004II-12": "134",
+    "AIME2003I-10": "83",
+    "AIME2000I-13": "731",
+    "AIME2016II-02": "107",
+    "AIME2013II-03": "350"
+  },
+  "groups": {
+    "AIME2023II-15": "count",
+    "AIME2022II-11": "other",
+    "AIME2008I-12": "count",
+    "AIME2006I-03": "other",
+    "AIME1992-06": "count",
+    "AIME1988-12": "other",
+    "AIME2026I-08": "count",
+    "AIME2026I-01": "other",
+    "AIME1995-06": "count",
+    "AIME1991-12": "other",
+    "AIME2005II-02": "count",
+    "AIME2002II-11": "other",
+    "AIME1986-13": "count",
+    "AIME1984-05": "other",
+    "AIME2005I-09": "count",
+    "AIME2002II-02": "other",
+    "AIME2022II-02": "count",
+    "AIME2021I-02": "other",
+    "AIME2005I-12": "count",
+    "AIME2002II-05": "other",
+    "AIME2021I-12": "count",
+    "AIME2019II-13": "other",
+    "AIME2026I-09": "count",
+    "AIME2026I-05": "other",
+    "AIME1984-10": "count",
+    "AIME1983-05": "other",
+    "AIME2026II-05": "count",
+    "AIME2026II-12": "other",
+    "AIME2023II-01": "count",
+    "AIME2022I-05": "other",
+    "AIME2009II-01": "count",
+    "AIME2007I-03": "other",
+    "AIME2014II-06": "count",
+    "AIME2012I-02": "other",
+    "AIME2026I-15": "count",
+    "AIME2026I-12": "other",
+    "AIME2012I-05": "count",
+    "AIME2009II-11": "other",
+    "AIME2024I-11": "count",
+    "AIME2023I-13": "other",
+    "AIME1989-14": "count",
+    "AIME1986-08": "other",
+    "AIME1996-07": "count",
+    "AIME1992-11": "other",
+    "AIME2007I-10": "count",
+    "AIME2004II-12": "other",
+    "AIME2003I-10": "count",
+    "AIME2000I-13": "other",
+    "AIME2016II-02": "count",
+    "AIME2013II-03": "other"
+  }
+}
